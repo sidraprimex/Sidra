@@ -31,15 +31,16 @@
     "final:verify": "npm run verify:production-repair && npm run typecheck && npm run lint && npm run test && npm run build"
   },
   "dependencies": {
-    "@google-cloud/vision": "5.3.7",
     "@fontsource-variable/cormorant-garamond": "^5.2.8",
     "@fontsource-variable/inter": "^5.2.8",
+    "@google-cloud/vision": "5.3.7",
     "@hookform/resolvers": "^5.2.1",
     "@types/qrcode": "^1.5.5",
     "firebase": "12.16.0",
     "firebase-admin": "14.2.0",
     "framer-motion": "12.42.2",
     "gsap": "^3.13.0",
+    "jose": "5.10.0",
     "next": "15.5.22",
     "qrcode": "^1.5.4",
     "react": "19.1.1",
