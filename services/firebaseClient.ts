@@ -14,11 +14,6 @@ import {
   type Auth,
 } from "firebase/auth";
 import {
-  connectFunctionsEmulator,
-  getFunctions,
-  type Functions,
-} from "firebase/functions";
-import {
   connectFirestoreEmulator,
   getFirestore,
   type Firestore,
@@ -60,7 +55,6 @@ let app: FirebaseApp | null = null;
 interface EmulatorConnectionState {
   auth: boolean;
   firestore: boolean;
-  functions: boolean;
   storage: boolean;
 }
 
@@ -77,7 +71,6 @@ export interface FirebaseClientServices {
   readonly auth: Auth;
   readonly db: Firestore;
   readonly storage: FirebaseStorage;
-  readonly functions: Functions;
 }
 
 function getEmulatorConnectionState(): EmulatorConnectionState {
@@ -86,7 +79,6 @@ function getEmulatorConnectionState(): EmulatorConnectionState {
   state.__sidraFirebaseEmulators ??= {
     auth: false,
     firestore: false,
-    functions: false,
     storage: false,
   };
 
@@ -147,12 +139,6 @@ function connectFirebaseEmulators(
     8080,
   );
 
-  const functionsAddress = parseEmulatorAddress(
-    process.env
-      .NEXT_PUBLIC_FIREBASE_FUNCTIONS_EMULATOR_HOST,
-    5001,
-  );
-
   const storageAddress = parseEmulatorAddress(
     process.env
       .NEXT_PUBLIC_FIREBASE_STORAGE_EMULATOR_HOST,
@@ -179,16 +165,6 @@ function connectFirebaseEmulators(
     );
 
     state.firestore = true;
-  }
-
-  if (!state.functions) {
-    connectFunctionsEmulator(
-      services.functions,
-      functionsAddress.host,
-      functionsAddress.port,
-    );
-
-    state.functions = true;
   }
 
   if (!state.storage) {
@@ -225,7 +201,6 @@ export function getFirebaseServices():
     auth: getAuth(firebaseApp),
     db: getFirestore(firebaseApp),
     storage: getStorage(firebaseApp),
-    functions: getFunctions(firebaseApp),
   };
 
   connectFirebaseEmulators(services);
