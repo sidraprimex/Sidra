@@ -37,6 +37,7 @@ export interface AcademyPartnerProfile {
   readonly website?: string;
   readonly instagram?: string;
   readonly studentStrength?: string;
+  readonly profilePhotoUrl?: string;
   readonly categories: readonly string[];
   readonly status: AcademyStatus;
   readonly referralCode: string;

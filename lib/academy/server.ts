@@ -308,6 +308,64 @@ export async function createReferral(input: {
   return { referralId: ref.id };
 }
 
+export async function updateAcademyProfile(
+  request: Request,
+  input: {
+    academyName: string;
+    contactName: string;
+    phone: string;
+    country: string;
+    city: string;
+    website?: string;
+    instagram?: string;
+    studentStrength?: string;
+    profilePhotoUrl?: string;
+  },
+): Promise<AcademyPartnerProfile> {
+  const { academyId } = await requireAcademy(request);
+
+  const academyName = input.academyName.trim();
+  const contactName = input.contactName.trim();
+
+  if (academyName.length < 2) {
+    throw new Error("ACADEMY_NAME_REQUIRED");
+  }
+
+  if (contactName.length < 2) {
+    throw new Error("CONTACT_NAME_REQUIRED");
+  }
+
+  const ref = sidraAdminDb()
+    .collection(ACADEMIES)
+    .doc(academyId);
+
+  await ref.update({
+    academyName,
+    contactName,
+    phone: input.phone.trim(),
+    country: input.country.trim(),
+    city: input.city.trim(),
+    website: input.website?.trim() || "",
+    instagram: input.instagram?.trim() || "",
+    studentStrength: input.studentStrength?.trim() || "",
+    profilePhotoUrl: input.profilePhotoUrl?.trim() || "",
+    updatedAt: FieldValue.serverTimestamp(),
+  });
+
+  const updated = await ref.get();
+  const raw = updated.data() ?? {};
+
+  return {
+    ...(raw as Omit<AcademyPartnerProfile, "id">),
+    id: updated.id,
+    agreementAcceptedAt: iso(raw.agreementAcceptedAt),
+    agreementStartedAt: iso(raw.agreementStartedAt),
+    agreementExpiresAt: iso(raw.agreementExpiresAt),
+    createdAt: iso(raw.createdAt),
+    updatedAt: iso(raw.updatedAt),
+  };
+}
+
 export async function requestRenewal(
   request: Request,
 ): Promise<void> {

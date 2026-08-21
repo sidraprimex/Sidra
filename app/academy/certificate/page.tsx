@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 import { AcademyShell } from "@/components/academy/AcademyShell";
@@ -21,7 +22,7 @@ export default function AcademyCertificatePage(): React.JSX.Element {
       ) : (
         <div className="grid gap-7">
           <div className="mx-auto w-full max-w-5xl">
-            <article className="relative overflow-hidden rounded-[2rem] border border-[rgba(213,189,159,.72)] bg-[#fffdf9] px-5 py-8 shadow-[0_30px_90px_rgba(59,30,53,.16)] sm:px-10 sm:py-12 lg:px-16 lg:py-16">
+            <article className="relative overflow-hidden rounded-[2rem] border border-[rgba(184,133,61,.65)] bg-[radial-gradient(circle_at_top,_#fffaf2_0%,_#fffdf9_42%,_#f7eee4_100%)] px-5 py-8 shadow-[0_35px_100px_rgba(59,30,53,.22)] sm:px-10 sm:py-12 lg:px-16 lg:py-16">
 
               <div className="pointer-events-none absolute inset-3 rounded-[1.6rem] border border-[rgba(59,30,53,.16)]" />
               <div className="pointer-events-none absolute inset-6 rounded-[1.25rem] border border-[rgba(213,189,159,.38)]" />
@@ -37,7 +38,18 @@ export default function AcademyCertificatePage(): React.JSX.Element {
                   <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[rgba(59,30,53,.35)]" />
                 </div>
 
-                <p className="mt-8 font-display text-3xl tracking-[.42em] text-[var(--color-deep-plum)] sm:text-4xl">
+                <div className="mx-auto mt-8 flex size-24 items-center justify-center overflow-hidden rounded-[1.75rem] border border-[rgba(197,151,81,.32)] bg-[#461735] shadow-[0_18px_45px_rgba(70,23,53,.22)] sm:size-28">
+                  <Image
+                    src="/brand/sidra-academy-official.png"
+                    alt="Sidra official mark"
+                    width={112}
+                    height={112}
+                    priority
+                    className="size-full object-cover"
+                  />
+                </div>
+
+                <p className="mt-6 font-display text-3xl tracking-[.42em] text-[var(--color-deep-plum)] sm:text-4xl">
                   SIDRA
                 </p>
 
