@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import {
   createUserWithEmailAndPassword,
   sendEmailVerification,
-  signInWithEmailAndPassword,
 } from "firebase/auth";
 import { requireFirebaseServices } from "@/services/firebaseClient";
 import { academyApi } from "@/lib/academy/client";
@@ -71,49 +70,32 @@ export default function AcademyRegisterPage(): React.JSX.Element {
 
     try {
       const { auth } = requireFirebaseServices();
-      let credential;
+
       try {
-        credential = await createUserWithEmailAndPassword(
+        const credential = await createUserWithEmailAndPassword(
           auth,
-          form.email.trim(),
+          form.email.trim().toLowerCase(),
           form.password,
         );
+
         await sendEmailVerification(credential.user);
         setCreated(true);
         setMessage(
-          "Account created. Open your email verification link, then return here and press Activate Partnership.",
+          "Academy account created successfully. Open the verification link sent to your email, then return here and press Activate Partnership.",
         );
         return;
       } catch (error) {
         if (
-          !(error instanceof Error) ||
-          !error.message.includes("email-already-in-use")
+          error instanceof Error &&
+          error.message.includes("email-already-in-use")
         ) {
-          throw error;
+          throw new Error(
+            "An account already exists with this email. If this was created during an earlier Academy registration attempt, use a different email for this test or contact Sidra admin to remove the incomplete account.",
+          );
         }
-        credential = await signInWithEmailAndPassword(
-          auth,
-          form.email.trim(),
-          form.password,
-        );
+
+        throw error;
       }
-
-      await credential.user.reload();
-      if (!credential.user.emailVerified) {
-        await sendEmailVerification(credential.user);
-        setCreated(true);
-        setMessage(
-          "Your email is not verified yet. Verification email sent again.",
-        );
-        return;
-      }
-
-      await academyApi("/api/academy/activate", {
-        method: "POST",
-        body: JSON.stringify(form),
-      });
-
-      window.location.assign("/academy/dashboard");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to activate academy.");
     } finally {
@@ -126,12 +108,19 @@ export default function AcademyRegisterPage(): React.JSX.Element {
     try {
       const { auth } = requireFirebaseServices();
       const user = auth.currentUser;
+
       if (!user) {
-        await signInWithEmailAndPassword(auth, form.email.trim(), form.password);
+        throw new Error(
+          "Academy signup session was not found. Please open the invitation link and complete registration again.",
+        );
       }
-      await auth.currentUser?.reload();
-      if (!auth.currentUser?.emailVerified) {
-        throw new Error("Email is still not verified.");
+
+      await user.reload();
+
+      if (!user.emailVerified) {
+        throw new Error(
+          "Email is still not verified. Open the verification email first, then press Activate Partnership again.",
+        );
       }
       await academyApi("/api/academy/activate", {
         method: "POST",
