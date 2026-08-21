@@ -15,6 +15,7 @@ const standalonePrefixes = [
   "/account",
   "/admin",
   "/studio-admin",
+  "/academy",
 ] as const;
 
 function isStandaloneRoute(pathname: string) {
