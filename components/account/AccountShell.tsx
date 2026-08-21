@@ -10,7 +10,7 @@ import { logout } from "@/services/authService";
 interface AccountShellProps { readonly title: string; readonly eyebrow: string; readonly children: ReactNode; readonly mode?: "customer" | "seller" | "admin" | "academy"; }
 const customerLinks = [["Overview","/account/dashboard"],["Marketplace","/search"],["Profile","/account/profile"],["Cart","/cart"],["Orders","/account/orders"],["Payment status","/account/payments"],["Custom orders","/account/custom-orders"],["Wishlist","/account/wishlist"],["Notifications","/account/notifications"],["Support","/account/support"],["Studio application","/sell-on-sidra/status"]] as const;
 const sellerLinks = [["Overview","/studio-admin/overview"],["Customize store","/studio-admin/storefront"],["Verification & pickup","/studio-admin/verification"],["Products","/studio-admin/products"],["Notifications","/studio-admin/notifications"],["Orders","/studio-admin/orders"],["Subscription","/studio-admin/subscription"],["Admin support","/studio-admin/support"],["Custom orders","/studio-admin/custom-orders"],["Customers","/studio-admin/customers"],["Analytics","/studio-admin/analytics"],["Referrals","/studio-admin/referrals"],["Coupons","/studio-admin/coupons"],["Campaigns","/studio-admin/campaigns"],["Payouts","/studio-admin/payouts"]] as const;
-const academyLinks = [["Overview","/academy/dashboard"],["Students & referrals","/academy/referrals"],["Earnings & withdrawals","/academy/earnings"],["Agreement","/academy/agreement"],["Certificate","/academy/certificate"],["Academy profile","/academy/profile"],["Sidra account profile","/account/profile"]] as const;
+const academyLinks = [["Overview","/academy/dashboard"],["Students & referrals","/academy/referrals"],["Earnings & withdrawals","/academy/earnings"],["Agreement","/academy/agreement"],["Certificate","/academy/certificate"],["Academy profile","/academy/profile"]] as const;
 const adminLinks = [["Admin OS","/admin/control-center#overview"],["Global search","/admin/control-center#search"],["Users","/admin/control-center#users"],["Sellers","/admin/control-center#sellers"],["Seller verification","/admin/control-center#verification"],["Seller applications","/admin/sellers/applications"],["Academies","/admin/academies"],["Academy CMS","/admin/academy-cms"],["Academy withdrawals","/admin/academy-withdrawals"],["Business controls","/admin/control-center#business"],["Seller plans","/admin/control-center#subscriptions"],["Withdrawal requests","/admin/control-center#payouts"],["Settlement ledger","/admin/control-center#settlements"],["Products","/admin/control-center#products"],["Orders","/admin/control-center#orders"],["Support & payments","/admin/control-center#support"],["Page builder","/admin/control-center#content"],["Appearance","/admin/control-center#appearance"],["Payment settings","/admin/control-center#payments"],["Changes & restore","/admin/control-center#audit"]] as const;
 
 export function AccountShell({ title, eyebrow, children, mode="customer" }: AccountShellProps): React.JSX.Element {
@@ -18,6 +18,14 @@ export function AccountShell({ title, eyebrow, children, mode="customer" }: Acco
   const [mounted, setMounted] = useState(false);
   const { profile, user } = useAuth();
   const links = mode === "seller" ? sellerLinks : mode === "admin" ? adminLinks : mode === "academy" ? academyLinks : customerLinks;
+  const profileHref =
+    mode === "academy"
+      ? "/academy/profile"
+      : mode === "seller"
+        ? "/studio-admin/overview"
+        : mode === "admin"
+          ? "/admin/control-center"
+          : "/account/profile";
   const displayName = profile?.fullName || user?.displayName || user?.email?.split("@")[0] || "Sidra member";
   const profilePhoto = profile?.profilePhoto || user?.photoURL || null;
   useEffect(() => setMounted(true), []);
@@ -35,7 +43,7 @@ export function AccountShell({ title, eyebrow, children, mode="customer" }: Acco
         <div className="flex items-center justify-between gap-3">
           <Link href="/" className="shrink-0 font-display text-xl tracking-[.28em] text-[var(--color-deep-plum)]">SIDRA</Link>
           <div className="flex items-center gap-2">
-            <Link href="/account/profile" className="hidden min-w-0 items-center gap-3 rounded-full border border-[rgba(59,30,53,.12)] bg-white py-1.5 pl-1.5 pr-4 sm:flex" aria-label="Open profile">
+            <Link href={profileHref} className="hidden min-w-0 items-center gap-3 rounded-full border border-[rgba(59,30,53,.12)] bg-white py-1.5 pl-1.5 pr-4 sm:flex" aria-label="Open profile">
               <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--color-deep-plum)] text-sm font-semibold text-white">
                 {profilePhoto ? <>
                   {/* User-provided profile URLs are intentionally rendered without Next image proxying. */}
@@ -54,7 +62,7 @@ export function AccountShell({ title, eyebrow, children, mode="customer" }: Acco
 
       {mounted && open ? createPortal(<div className="fixed inset-0 z-[300] bg-black/35 backdrop-blur-sm" onClick={()=>setOpen(false)} role="presentation"><aside className="absolute right-0 top-0 flex h-[100dvh] w-[min(88vw,390px)] flex-col overflow-y-auto bg-[#fbf7f3] p-5 shadow-2xl" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Dashboard menu">
         <div className="flex items-center justify-between"><span className="font-display text-2xl tracking-[.22em] text-[var(--color-deep-plum)]">SIDRA</span><button onClick={()=>setOpen(false)} className="grid h-11 w-11 place-items-center rounded-full border border-black/10" aria-label="Close menu">✕</button></div>
-        <Link href="/account/profile" onClick={()=>setOpen(false)} className="mt-7 flex items-center gap-3 rounded-2xl border border-black/8 bg-white/70 p-3">
+        <Link href={profileHref} onClick={()=>setOpen(false)} className="mt-7 flex items-center gap-3 rounded-2xl border border-black/8 bg-white/70 p-3">
           <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--color-deep-plum)] font-semibold text-white">
             {profilePhoto ? <>
               {/* User-provided profile URLs are intentionally rendered without Next image proxying. */}
