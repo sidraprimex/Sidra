@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ApplicationStatusPanel } from "@/components/seller-onboarding/ApplicationStatusPanel";
 import { SellerApplicationForm } from "@/components/seller-onboarding/SellerApplicationForm";
@@ -17,6 +17,8 @@ const applicationSteps = [
 
 export default function SellOnSidraPage(): React.JSX.Element {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const referralCode = (searchParams.get("ref") ?? "").trim().toUpperCase();
   const { user, profile, loading } = useAuth();
   const [submitted, setSubmitted] = useState(false);
   const [hasApplication, setHasApplication] = useState<boolean | null>(null);
@@ -192,6 +194,7 @@ export default function SellOnSidraPage(): React.JSX.Element {
                   <SellerApplicationForm
                     uid={user.uid}
                     email={user.email ?? ""}
+                    referralCode={referralCode}
                     onSubmissionStateChange={(value) => {
                       submissionInProgressRef.current = value;
                       setSubmissionInProgress(value);

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useState } from "react";
 import { academyApi } from "@/lib/academy/client";
 import { AccountShell } from "@/components/account/AccountShell";
@@ -134,6 +136,7 @@ export default function AdminAcademiesPage(): React.JSX.Element {
                   <td className="p-3 capitalize">{String(academy.renewalStatus ?? "none")}</td>
                   <td className="p-3">
                     <div className="flex flex-wrap gap-2">
+                      <Link href={`/admin/academies/${academy.id}`} className="rounded-full border border-[var(--color-deep-plum)] px-3 py-1.5 text-[var(--color-deep-plum)]">View profile</Link>
                       <button onClick={() => void action({ action: "academy-status", academyId: academy.id, status: "active" })} className="rounded-full border border-white/15 px-3 py-1.5">Activate</button>
                       <button onClick={() => void action({ action: "academy-status", academyId: academy.id, status: "suspended" })} className="rounded-full border border-white/15 px-3 py-1.5">Suspend</button>
                       <button onClick={() => void action({ action: "academy-status", academyId: academy.id, status: "terminated" })} className="rounded-full border border-red-400/30 px-3 py-1.5 text-red-300">Terminate</button>
@@ -185,7 +188,7 @@ export default function AdminAcademiesPage(): React.JSX.Element {
           </table>
         </section>
 
-        {message ? <p className="mt-5 text-sm text-[#E1D5BE]">{message}</p> : null}
+        {message ? <p className="mt-5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{message}</p> : null}
       </div>
     </AccountShell>
   );

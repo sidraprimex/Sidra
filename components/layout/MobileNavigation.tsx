@@ -160,6 +160,15 @@ export function MobileNavigation({
                 </Link>
               </div>
 
+              <div className="mt-4 rounded-[1.5rem] border border-[color:rgba(213,189,159,0.16)] bg-[color:rgba(59,30,53,0.46)] p-5">
+                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[var(--color-champagne)]">Academy partners</p>
+                <p className="mt-3 text-sm leading-7 text-white/72">Join from a private Academy invitation or return to your Academy dashboard.</p>
+                <div className="mt-5 grid gap-2 sm:grid-cols-2">
+                  <Link href="/academy-partnership" className="inline-flex min-h-11 items-center justify-center rounded-full border border-[color:rgba(213,189,159,0.35)] px-5 py-3 text-[0.78rem] font-semibold text-[var(--color-porcelain)]">Academy Partnership</Link>
+                  <Link href="/academy/login" className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--color-champagne)] px-5 py-3 text-[0.78rem] font-semibold text-[var(--color-deep-onyx)]">Academy Login</Link>
+                </div>
+              </div>
+
               <div className="mt-4 grid gap-3">
                 {authLoading ? (
                   <span className="h-12 animate-pulse rounded-full bg-white/10" />

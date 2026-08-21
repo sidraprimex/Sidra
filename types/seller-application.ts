@@ -76,6 +76,9 @@ export interface SellerApplication extends SellerApplicationInput {
   paymentInstallmentNumber: number | null;
   paymentMethod: SellerAccessPaymentMethod | null;
   paymentReference: string | null;
+  referralCode?: string | null;
+  referralSourceType?: "academy" | "seller" | null;
+  referralSourceId?: string | null;
   createdAt: DateTimeValue;
   updatedAt: DateTimeValue;
   reviewedAt: DateTimeValue;

@@ -176,6 +176,9 @@ export function Navigation(): React.JSX.Element {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
+          <Link href="/academy-partnership" className="inline-flex min-h-10 items-center justify-center rounded-full border border-[color:rgba(213,189,159,0.35)] px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[var(--color-porcelain)] transition hover:border-[var(--color-champagne)]">Academy Partnership</Link>
+          <Link href="/academy/login" className="inline-flex min-h-10 items-center justify-center px-2 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-white/78 transition hover:text-[var(--color-porcelain)]">Academy Login</Link>
+
           <Link
             href="/sell-on-sidra"
             className="inline-flex min-h-10 items-center justify-center rounded-full border border-[color:rgba(213,189,159,0.35)] bg-[color:rgba(59,30,53,0.55)] px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-porcelain)] transition hover:border-[var(--color-champagne)] hover:bg-[color:rgba(59,30,53,0.84)]"

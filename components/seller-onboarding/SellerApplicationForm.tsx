@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { submitSellerApplication } from "@/services/sellerApplicationService";
+import { referralApi } from "@/lib/referrals/client";
 import {
   sellerApplicationSchema,
   splitCategories,
@@ -18,6 +19,7 @@ interface Props {
   email: string;
   onSubmitted: (id: string) => void;
   onSubmissionStateChange?: (submitting: boolean) => void;
+  referralCode?: string;
 }
 
 const fieldClass =
@@ -28,6 +30,7 @@ export function SellerApplicationForm({
   email,
   onSubmitted,
   onSubmissionStateChange,
+  referralCode = "",
 }: Props): React.JSX.Element {
   const [files, setFiles] = useState<File[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -88,6 +91,17 @@ export function SellerApplicationForm({
         files,
         setStage,
       );
+
+      if (referralCode.trim()) {
+        setStage("Connecting your referral source...");
+        await referralApi("/api/referrals/attach", {
+          method: "POST",
+          body: JSON.stringify({
+            applicationId: id,
+            referralCode: referralCode.trim(),
+          }),
+        });
+      }
 
       setStage("Application submitted. Opening your tracking page...");
       onSubmitted(id);
