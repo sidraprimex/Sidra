@@ -25,7 +25,7 @@ const PUBLIC_ROUTES: readonly PublicRoute[] = [
   { path: "/about", changeFrequency: "monthly", priority: 0.5 },
   { path: "/support", changeFrequency: "monthly", priority: 0.4 },
   { path: "/shipping-policy", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/no-refund-policy", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/cancellation-policy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
 ];
