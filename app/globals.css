@@ -2,6 +2,7 @@
 @import "@fontsource-variable/cormorant-garamond";
 @import "../styles/tokens.css";
 @import "../styles/public-design.css";
+@import "../styles/luxury-finishing.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

@@ -1,4 +1,5 @@
 import { AcademyHomeCTA } from "@/components/academy/AcademyHomeCTA";
+import { FounderSpotlight } from "@/components/layout/FounderSpotlight";
 import { HomepageRenderer } from "@/components/homepage/HomepageRenderer";
 import { getHomepageExperienceData } from "@/services/homepageExperienceService";
 
@@ -11,6 +12,7 @@ export default async function HomePage(): Promise<React.JSX.Element> {
     <main>
       <HomepageRenderer experience={experience} />
       <AcademyHomeCTA />
+      <FounderSpotlight />
     </main>
   );
 }

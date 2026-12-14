@@ -10,11 +10,11 @@ export default function AcademyPartnershipPage(): React.JSX.Element {
       <p className="text-xs font-semibold uppercase tracking-[.22em] text-[var(--color-deep-plum)]">Invitation-only collaboration</p>
       <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.8rem,8vw,5.5rem)] leading-tight text-[var(--color-deep-plum)]">Give your students more with Sidra.</h1>
       <p className="mt-6 max-w-3xl text-lg leading-8">{cms.partnershipIntro}</p>
-      <div className="mt-9 grid gap-4 md:grid-cols-3">{[
+      <div className="sidra-surface sidra-editorial-grid sidra-editorial-three mt-9">{[
         ["6-month renewable agreement", "Operate the partnership from a dedicated Academy Dashboard and request renewal before expiry."],
         ["Up to 10% commission", "Earn on eligible approved seller onboarding fees actually received by Sidra. Registration alone is not eligible."],
         ["Partner resources", "Access referral tracking, current agreement, certificate and partnership requirements."],
-      ].map(([title, body]) => <article key={title} className="sidra-surface rounded-lg border p-6 shadow-card"><h2 className="font-display text-3xl text-[var(--color-deep-plum)]">{title}</h2><p className="mt-4 text-base leading-7">{body}</p></article>)}</div>
+      ].map(([title, body], index) => <article key={title} className="sidra-editorial-item"><p className="sidra-index-orb">0{index + 1}</p><h2 className="font-display text-3xl text-[var(--color-deep-plum)]">{title}</h2><p className="mt-4 text-base leading-7">{body}</p></article>)}</div>
       <div className="mt-9 sidra-surface rounded-xl border p-7 sm:p-10"><h2 className="font-display text-4xl">Current partner obligations</h2><ul className="mt-5 grid list-disc gap-3 pl-5 text-base leading-7">
         <li>Minimum {cms.weeklyReelMinimum} Sidra partnership reel/post every week.</li><li>{cms.studentMeetingRequirement}</li><li>Never present a registration as an approved member or guaranteed commission.</li><li>Non-compliance may lead to suspension or loss of Sidra partner access.</li>
       </ul></div>

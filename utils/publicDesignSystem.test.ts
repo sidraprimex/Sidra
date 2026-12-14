@@ -5,8 +5,8 @@ const read = (p: string) => readFileSync(p, "utf8");
 describe("shared public Sidra design system", () => {
   it("derives public design roles from the approved four brand tokens", () => {
     const tokens = read("styles/tokens.css");
-    expect(tokens).toContain("--sidra-page-bg: var(--color-porcelain)");
-    expect(tokens).toContain("--sidra-card-bg: color-mix(in srgb, var(--color-porcelain) 88%, var(--color-dusty-rose))");
+    expect(tokens).toContain("--sidra-page-bg: color-mix(in srgb, var(--color-porcelain) 88%, var(--color-deep-plum))");
+    expect(tokens).toContain("--sidra-card-bg: color-mix(in srgb, var(--color-porcelain) 96%, var(--color-deep-plum))");
     expect(tokens).toContain("--sidra-heading: var(--color-deep-plum)");
     expect(tokens).toContain("--sidra-body-text: var(--color-deep-onyx)");
     expect(read("app/globals.css")).toContain('@import "../styles/public-design.css"');

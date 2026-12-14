@@ -1,0 +1,159 @@
+/* Editorial finishing layer: four existing brand colours, no changes to the
+   entrance film or cinematic homepage media. */
+.sidra-public-content {
+  --sidra-editorial-line: color-mix(in srgb, var(--color-deep-plum) 24%, var(--color-porcelain));
+}
+.sidra-public-content :is(p,li,dd,label,summary):not(:where(.sidra-media-card,.sidra-media-card *, .sidra-founder, .sidra-founder *)) {
+  line-height: 1.65;
+}
+.sidra-public-content :is(h1,h2,h3):not(:where(.sidra-media-card,.sidra-media-card *, .sidra-founder, .sidra-founder *)) {
+  font-weight: 600;
+}
+.sidra-public-content .sidra-surface {
+  border: 1px solid var(--sidra-card-border);
+  box-shadow: 0 12px 35px color-mix(in srgb, var(--color-deep-plum) 7%, transparent);
+}
+.sidra-public-content .sidra-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  gap: 1px;
+  background: var(--sidra-editorial-line);
+}
+.sidra-public-content .sidra-editorial-grid .sidra-editorial-item {
+  background: var(--sidra-card-bg);
+  padding: clamp(1.4rem,3vw,2.4rem);
+}
+.sidra-public-content .sidra-editorial-three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.sidra-index-orb {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--sidra-card-border);
+  border-radius: 50%;
+  background: var(--color-deep-plum);
+  color: var(--color-porcelain);
+  font: 600 .8rem/1 var(--font-body);
+}
+.sidra-public-content .sidra-plan-card { position: relative; border-radius: 2.2rem 2.2rem 1.1rem 1.1rem; overflow: hidden; }
+.sidra-plan-card::before { content: ""; height: 3px; position: absolute; inset: 0 1.5rem auto; background: var(--color-dusty-rose); }
+.sidra-public-content .sidra-plan-name { font-size: clamp(1.65rem,2.4vw,2.3rem); }
+.sidra-public-content .sidra-plan-card .sidra-primary { border-radius: 999px; min-height: 44px; display: grid; place-items: center; }
+.sidra-public-content .sidra-reading-panel { border-radius: 1.8rem; border-top: 3px solid var(--color-deep-plum); }
+.sidra-home-academy { background: var(--sidra-page-bg); }
+.sidra-academy-panel { background: var(--color-deep-plum); border-radius: 3rem 1rem 3rem 1rem; }
+
+/* Separate branded founder feature; a monogram, not a fabricated portrait. */
+.sidra-founder-section {
+  background: var(--sidra-page-bg);
+  padding: clamp(2rem,5vw,4.5rem) clamp(1rem,5vw,3rem);
+  scroll-margin-top: 6.5rem;
+}
+.sidra-founder {
+  max-width: 72rem;
+  margin-inline: auto;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr);
+  align-items: center;
+  gap: clamp(1.8rem,5vw,4rem);
+  padding: clamp(1.5rem,5vw,4.5rem);
+  border-radius: 5rem 1.4rem 5rem 1.4rem;
+  background: linear-gradient(130deg,var(--color-deep-plum),color-mix(in srgb,var(--color-deep-plum) 77%,var(--color-deep-onyx)));
+  color: var(--color-porcelain);
+  box-shadow: 0 22px 60px color-mix(in srgb,var(--color-deep-plum) 18%,transparent);
+}
+.sidra-founder::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 29rem; height: 29rem;
+  border: 1px solid color-mix(in srgb,var(--color-dusty-rose) 22%,transparent);
+  border-radius: 50%;
+  inset: -15rem -9rem auto auto;
+  box-shadow: 0 0 0 28px color-mix(in srgb,var(--color-dusty-rose) 6%,transparent), 0 0 0 56px color-mix(in srgb,var(--color-dusty-rose) 4%,transparent);
+}
+.sidra-founder-emblem { display: grid; justify-items: center; gap: 1.5rem; min-width: 0; }
+.sidra-founder-ring {
+  width: min(100%, 19rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--color-dusty-rose);
+  outline: 1px solid color-mix(in srgb,var(--color-dusty-rose) 35%,transparent);
+  outline-offset: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle,color-mix(in srgb,var(--color-dusty-rose) 13%,var(--color-deep-plum)),var(--color-deep-plum) 72%);
+}
+.sidra-founder-ring-label { font: 600 .66rem/1.4 var(--font-body); letter-spacing: .18em; color: var(--color-dusty-rose); text-align: center; }
+.sidra-founder-monogram { font: 500 clamp(3.8rem,8vw,6.2rem)/1.1 var(--font-display); letter-spacing: -.055em; padding-block: .45rem; }
+.sidra-founder-emblem-caption { color: var(--color-dusty-rose); text-align: center; font-size: .68rem; letter-spacing: .14em; }
+.sidra-founder .sidra-feature-kicker { color: var(--color-dusty-rose); font-size: .75rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; line-height: 1.5; }
+.sidra-founder h2, .sidra-public-content .sidra-founder #founder-title {
+  color: var(--color-porcelain);
+  font: 600 clamp(2.8rem,6vw,5.2rem)/1.03 var(--font-display);
+  letter-spacing: -.025em;
+  margin-top: .8rem;
+}
+.sidra-founder-organization { margin-top: .9rem; color: var(--color-dusty-rose); font-weight: 600; font-size: 1rem; line-height: 1.5; }
+.sidra-founder-description { margin-top: 1.25rem; font-size: 1rem; line-height: 1.75; color: var(--color-porcelain); }
+.sidra-founder-more { display: inline-flex; align-items: center; gap: .7rem; margin-top: 1.2rem; min-height: 44px; font-weight: 600; color: var(--color-porcelain); text-decoration: underline; text-underline-offset: 5px; }
+.sidra-founder-contact { margin-top: 1.5rem; border-top: 1px solid color-mix(in srgb,var(--color-dusty-rose) 35%,transparent); padding-top: 1.25rem; }
+
+/* Contact controls: fully clickable text, number and circular icon. */
+.sidra-contact-actions { display: grid; gap: .6rem; min-width: 0; }
+.sidra-contact-link {
+  display: flex; gap: .8rem; align-items: center; min-height: 56px;
+  border-radius: 1.5rem; padding: .45rem .7rem .45rem .45rem;
+  border: 1px solid color-mix(in srgb,var(--color-dusty-rose) 36%,transparent);
+  color: var(--color-porcelain);
+  transition: background .2s, border-color .2s;
+}
+.sidra-contact-link:hover { background: color-mix(in srgb,var(--color-dusty-rose) 13%,transparent); border-color: var(--color-dusty-rose); }
+.sidra-contact-orb { display: grid; place-items: center; width: 2.65rem; height: 2.65rem; flex: none; border-radius: 50%; background: var(--color-porcelain); color: var(--color-deep-plum); }
+.sidra-contact-orb svg { width: 1.3rem; height: 1.3rem; }
+.sidra-contact-copy { display: grid; min-width: 0; flex: 1; gap: .12rem; }
+.sidra-contact-copy > span { color: var(--color-dusty-rose); font-size: .72rem; line-height: 1.4; }
+.sidra-contact-copy strong { font-size: .88rem; overflow-wrap: anywhere; line-height: 1.4; color: var(--color-porcelain); }
+.sidra-contact-arrow { color: var(--color-dusty-rose); flex: none; }
+
+/* Footer: separate brand, contact and discover/policy groups; no nested boxes. */
+.sidra-footer {
+  background: var(--color-deep-plum); color: var(--color-porcelain);
+  padding: clamp(2.5rem,6vw,4.5rem) clamp(1rem,5vw,3rem) 1.5rem;
+  border-top: 1px solid var(--color-dusty-rose);
+}
+.sidra-footer-inner { max-width: 76rem; margin-inline: auto; }
+.sidra-footer-top { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: clamp(1.5rem,6vw,5rem); align-items: start; }
+.sidra-wordmark { display: inline-flex; align-items: center; flex-direction: column; font: 600 3.2rem/1 var(--font-display); letter-spacing: .17em; }
+.sidra-wordmark span { font: 500 .68rem/1.5 var(--font-body); letter-spacing: .4em; margin-top: .5rem; }
+.sidra-footer-brand p { margin-top: 1rem; max-width: 33rem; font-size: .94rem; line-height: 1.65; }
+.sidra-footer-brand .sidra-footer-parent { color: var(--color-dusty-rose); font-size: .8rem; font-weight: 600; }
+.sidra-footer-contact h2 { font: 600 2rem/1.1 var(--font-display); margin-bottom: 1rem; }
+.sidra-footer-groups { margin-top: 2.25rem; display: grid; gap: 1.75rem; padding-block: 1.75rem; border-block: 1px solid color-mix(in srgb,var(--color-dusty-rose) 30%,transparent); }
+.sidra-footer-group h2 { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--color-dusty-rose); margin-bottom: .85rem; }
+.sidra-footer-links { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; list-style: none; }
+.sidra-footer-links li { max-width: 100%; }
+.sidra-footer-pill { display: inline-flex; align-items: center; justify-content: space-between; gap: .65rem; border: 1px solid color-mix(in srgb,var(--color-dusty-rose) 40%,transparent); border-radius: 999px; padding: .3rem .35rem .3rem .9rem; min-height: 44px; color: var(--color-porcelain); font-size: .83rem; font-weight: 500; transition: background .2s,border-color .2s; }
+.sidra-footer-pill:hover { border-color: var(--color-dusty-rose); background: color-mix(in srgb,var(--color-dusty-rose) 14%,transparent); }
+.sidra-link-orb { display: grid; place-items: center; width: 2rem; height: 2rem; flex: none; border-radius: 50%; background: var(--color-dusty-rose); color: var(--color-deep-plum); font-size: .92rem; }
+.sidra-footer-bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1.3rem; font-size: .78rem; color: var(--color-porcelain); }
+.sidra-footer-bottom a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 767px) {
+  .sidra-founder { grid-template-columns: minmax(0,1fr); border-radius: 2.8rem .8rem 2.8rem .8rem; }
+  .sidra-founder-ring { width: min(100%, 12.5rem); }
+  .sidra-founder-monogram { font-size: 4rem; }
+  .sidra-founder-emblem-caption { font-size: .62rem; }
+  .sidra-footer-top { grid-template-columns: minmax(0,1fr); }
+  .sidra-public-content .sidra-editorial-grid, .sidra-public-content .sidra-editorial-three { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidra-contact-link, .sidra-footer-pill { transition: none; }
+}

@@ -42,8 +42,8 @@
   --color-warning: var(--color-deep-plum);
   --color-info: var(--color-deep-plum);
   /* Semantic public-page roles, derived only from the four approved colours. */
-  --sidra-page-bg: var(--color-porcelain);
-  --sidra-card-bg: color-mix(in srgb, var(--color-porcelain) 88%, var(--color-dusty-rose));
+  --sidra-page-bg: color-mix(in srgb, var(--color-porcelain) 88%, var(--color-deep-plum));
+  --sidra-card-bg: color-mix(in srgb, var(--color-porcelain) 96%, var(--color-deep-plum));
   --sidra-card-border: color-mix(in srgb, var(--color-deep-plum) 20%, var(--color-porcelain));
   --sidra-heading: var(--color-deep-plum);
   --sidra-body-text: var(--color-deep-onyx);
