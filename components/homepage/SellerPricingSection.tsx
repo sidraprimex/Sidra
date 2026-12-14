@@ -15,8 +15,8 @@ export async function SellerPricingSection({ standalone = false }: { readonly st
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {settings.plans.filter((plan) => plan.enabled).map((plan) => {
             const custom = plan.id === "custom";
-            return <article key={plan.id} className="flex min-w-0 flex-col sidra-surface rounded-lg border p-6 shadow-card">
-              <h3 className="font-display text-3xl text-[var(--color-deep-plum)]">{plan.label}</h3>
+            return <article key={plan.id} className="sidra-surface sidra-plan-card flex min-w-0 flex-col rounded-lg border p-6 shadow-card">
+              <h3 className="sidra-plan-name font-display text-3xl text-[var(--color-deep-plum)]">{plan.label}</h3>
               {!custom && plan.originalMonthlyFeePaise > plan.monthlyFeePaise ? <p className="mt-3 text-sm text-gray-700 line-through">{inr(plan.originalMonthlyFeePaise)}/month</p> : null}
               <p className="mt-4 font-display text-4xl text-[var(--color-deep-plum)]">{custom ? "Let's talk" : inr(plan.monthlyFeePaise)}{!custom ? <span className="ml-1 font-body text-sm">/ month</span> : null}</p>
               <p className="mt-4 text-sm font-semibold">{custom ? "Individually agreed commission" : `${plan.commissionMode === "range" ? "Up to " : ""}${plan.commissionBasisPoints / 100}% product-price commission`}</p>

@@ -8,8 +8,8 @@ academy dashboards retain their dedicated layouts and workflows.
 
 | Role | Source |
 | --- | --- |
-| Page background | Porcelain #F8F4F0 |
-| Card and form surface | Porcelain mixed with 12% Dusty Rose #D9A7B0 |
+| Page background | Porcelain mixed with 12% Deep Plum (warm neutral) |
+| Card surface | Porcelain mixed with 4% Deep Plum |
 | Headings, primary actions, navigation and footer | Deep Plum #3B1E35 |
 | Body text | Deep Onyx #1C1C1C |
 | Accent | Dusty Rose #D9A7B0 |
@@ -37,3 +37,5 @@ hero and animated background still run. Test forms and navigation without making
 real payment transactions.
 
 The feature-branch Quality job runs `scripts/check-public-design.mjs` against the local production build at mobile and desktop sizes. It compares computed background, heading and card styles and uploads viewport screenshots. To repeat manually, install Playwright in an isolated location and set SIDRA_PLAYWRIGHT_MODULE (and SIDRA_CHROME if using system Chrome), start the built Next.js server on port 3100, and run the script.
+
+The finishing layer in `styles/luxury-finishing.css` adds a standalone founder monogram feature, grouped pill-shaped footer navigation, contact actions and editorial lists. Founder and footer use the approved dark plum surface with porcelain text. Email uses `mailto:` and WhatsApp uses the configured `wa.me` link. The monogram is typographic, not a founder photograph.

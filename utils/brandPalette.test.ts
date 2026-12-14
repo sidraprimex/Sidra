@@ -12,7 +12,8 @@ describe("Sidra approved brand palette and navigation", () => {
   it("keeps pricing exclusively on its public route and makes the founder linkable", () => {
     expect(readFileSync("app/page.tsx","utf8")).not.toContain("SellerPricingSection");
     expect(readFileSync("app/pricing/page.tsx","utf8")).toContain("SellerPricingSection");
-    expect(readFileSync("app/about/page.tsx","utf8")).toContain('id="founder"');
+    expect(readFileSync("app/about/page.tsx","utf8")).toContain("<FounderSpotlight about />");
+    expect(readFileSync("components/layout/FounderSpotlight.tsx","utf8")).toContain('id="founder"');
     expect(readFileSync("components/layout/Navigation.tsx","utf8")).toContain('href: "/pricing"');
   });
 });

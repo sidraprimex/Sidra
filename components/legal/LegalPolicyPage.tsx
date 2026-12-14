@@ -41,7 +41,7 @@ export function LegalPolicyPage({
 
   return (
     <main className="min-h-screen sidra-page px-5 pb-16 pt-28 text-[var(--color-deep-onyx)] sm:px-8 sm:pt-32">
-      <article className="mx-auto max-w-5xl sidra-surface rounded-[var(--radius-lg)] border p-6 shadow-[0_26px_75px_rgba(59,30,53,.08)] sm:p-10 lg:p-14">
+      <article className="mx-auto max-w-5xl sidra-surface sidra-reading-panel rounded-[var(--radius-lg)] border p-6 shadow-[0_26px_75px_rgba(59,30,53,.08)] sm:p-10 lg:p-14">
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--color-dusty-rose)]">
           {override?.eyebrow ?? eyebrow}
         </p>
