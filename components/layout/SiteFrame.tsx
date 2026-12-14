@@ -28,13 +28,16 @@ export function SiteFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const standalone = isStandaloneRoute(pathname);
 
-  if (standalone) return <>{children}</>;
+  const publicAuth = ["/login", "/register", "/forgot-password", "/verify-email", "/not-authorized", "/academy/login", "/academy/register"].includes(pathname);
+  if (standalone) return publicAuth
+    ? <div className="sidra-public-content min-h-dvh">{children}</div>
+    : <>{children}</>;
 
   return (
     <div className="flex min-h-dvh flex-col bg-[var(--color-porcelain)]">
       {pathname === "/" ? <OpeningCinematic /> : null}
       <Navigation />
-      <div className="flex-1">{children}</div>
+      <div className={pathname === "/" ? "flex-1" : "sidra-public-content flex-1"} data-site-header={pathname === "/" ? undefined : "true"}>{children}</div>
       <Footer />
     </div>
   );

@@ -1,0 +1,69 @@
+/* SIDRA public design system. Only non-home public content is scoped here.
+   The cinematic home, media overlays and authenticated workspaces retain
+   their own presentation. All solid surfaces derive from the four brand tokens. */
+.sidra-public-content {
+  background: var(--sidra-page-bg);
+  color: var(--sidra-body-text);
+  font-family: var(--font-body);
+  --color-gold-600: var(--sidra-heading);
+}
+.sidra-public-content main,
+.sidra-public-content .sidra-page,
+.sidra-public-content .sidra-page-band {
+  background: var(--sidra-page-bg);
+  color: var(--sidra-body-text);
+}
+.sidra-public-content main { min-height: 65vh; }
+.sidra-public-content[data-site-header="true"] main:is([class~="py-12"],[class~="py-16"],[class~="py-8"]) {
+  padding-top: 7rem;
+}
+/* Type scale, excluding content intentionally overlaid on artwork. */
+.sidra-public-content :is(h1,h2,h3,.font-heading,.font-display):not(:where(.sidra-media-card, .sidra-media-card *)) {
+  font-family: var(--font-display);
+  color: var(--sidra-heading);
+}
+.sidra-public-content h1:not(:where(.sidra-media-card, .sidra-media-card *)) { font-size: clamp(2.75rem, 6.5vw, 5rem); line-height: 1.05; letter-spacing: -.025em; }
+.sidra-public-content h2:not(:where(.sidra-media-card, .sidra-media-card *)) { font-size: clamp(1.9rem, 3.5vw, 3rem); line-height: 1.15; }
+.sidra-public-content h3:not(:where(.sidra-media-card, .sidra-media-card *)) { font-size: clamp(1.5rem, 2.5vw, 2.1rem); line-height: 1.2; }
+.sidra-public-content #founder-title { font-size: clamp(2.75rem, 6vw, 5rem); }
+.sidra-public-content :is(.text-muted,.text-foreground,.text-gray-200,.text-gray-300,.text-gray-400,.text-gray-500,.text-gray-600,.text-gray-700,.text-ivory-100,.text-gold-100,.text-white,[class~="text-[var(--color-porcelain)]"],[class~="text-[#F5EFE5]"],[class~="text-[#CFC6B7]"],[class~="text-[#E1D5BE]"]):not(:where(.sidra-media-card, .sidra-media-card *)) { color: var(--sidra-body-text); }
+.sidra-public-content :is(.text-gold-500,.text-gold-600,[class~="text-[var(--color-dusty-rose)]"],[class~="text-[var(--color-champagne)]"],[class~="text-[#C8A96A]"]):not(:where(.sidra-media-card, .sidra-media-card *)) { color: var(--sidra-heading); }
+.sidra-public-content :is([class~="text-white/35"],[class~="text-white/40"],[class~="text-white/60"],[class~="text-white/65"],[class~="text-white/68"],[class~="text-white/70"],[class~="text-white/72"],[class~="text-white/75"],[class~="text-white/80"],[class~="text-ivory-100/85"]):not(:where(.sidra-media-card, .sidra-media-card *)) { color: var(--sidra-body-text); }
+/* Cards, forms and empty states: same surface and border; legacy aliases
+   remain compatible until all callers migrate to the semantic class. */
+.sidra-public-content :is(.sidra-surface,.bg-card,.bg-ivory-50,.bg-ivory-100,.bg-black-950,.bg-black-900,.bg-charcoal-800,.bg-white,[class~="bg-charcoal-800/80"],[class~="bg-charcoal-800/60"],[class~="bg-white/85"],[class~="bg-white/80"],[class~="bg-white/70"],[class~="bg-white/[0.035]"],[class~="bg-[rgba(28,28,28,0.76)]"]):not(:where(main,a,button,input,select,textarea,.sidra-page,.sidra-page-band,.sidra-media-card,.sidra-media-card *)) {
+  background: var(--sidra-card-bg);
+  border-color: var(--sidra-card-border);
+  color: var(--sidra-body-text);
+}
+.sidra-public-content :is(.sidra-surface,.bg-card):not(:where(.sidra-media-card,.sidra-media-card *,input,select,textarea)) {
+  border-radius: var(--radius-lg);
+}
+.sidra-public-content :is(.border-border,.border-gray-100,.border-gold-500,[class~="border-gold-500/20"],[class~="border-gold-500/40"],[class~="border-black/10"],[class~="border-white/10"],[class~="border-white/15"]):not(:where(.sidra-media-card,.sidra-media-card *)) { border-color: var(--sidra-card-border); }
+.sidra-public-content .bg-background { background: var(--sidra-page-bg); }
+.sidra-public-content :is(.sidra-page-band,.sidra-page) { background: var(--sidra-page-bg); }
+.sidra-public-content :is(.sidra-media-card,.sidra-media-card *) { /* leave media and seller artwork styling intact */ }
+.sidra-public-content .sidra-media-card { color: var(--color-porcelain); }
+.sidra-public-content .sidra-media-card :is(.text-gold-100,.text-ivory-100,.text-gray-300,.text-gray-200,.text-white) { color: var(--color-porcelain); }
+.sidra-public-content .sidra-media-card :is(.text-gold-500,.text-gold-600) { color: var(--color-dusty-rose); }
+/* One primary action, one outline action; preserve media controls. */
+.sidra-public-content :is(.sidra-primary,[data-sidra-button="primary"],[data-sidra-button="secondary"],a.bg-gold-500,button.bg-gold-500,a.bg-black-900,button.bg-black-900,a[class~="bg-[var(--color-deep-plum)]"],button[class~="bg-[var(--color-deep-plum)]"],a[class~="bg-[var(--color-gold-600)]"],button[class~="bg-[var(--color-gold-600)]"]):not(:where(.sidra-media-card,.sidra-media-card *)) {
+  background: var(--sidra-action-bg);
+  color: var(--sidra-action-text);
+  border-color: var(--sidra-action-bg);
+  border-radius: var(--radius-md);
+}
+.sidra-public-content :is(.sidra-primary,[data-sidra-button="primary"],[data-sidra-button="secondary"],a.bg-gold-500,button.bg-gold-500,a.bg-black-900,button.bg-black-900,a[class~="bg-[var(--color-deep-plum)]"],button[class~="bg-[var(--color-deep-plum)]"],a[class~="bg-[var(--color-gold-600)]"],button[class~="bg-[var(--color-gold-600)]"]):not(:where(.sidra-media-card,.sidra-media-card *)):hover { background: color-mix(in srgb,var(--sidra-action-bg) 86%,var(--color-dusty-rose)); color: var(--sidra-action-text); }
+.sidra-public-content :is([data-sidra-button="outline"],[data-sidra-button="inverseOutline"],[data-sidra-button="ghost"]) { color: var(--sidra-heading); border-color: var(--sidra-card-border); background: transparent; border-radius: var(--radius-md); }
+.sidra-public-content :is([data-sidra-button="outline"],[data-sidra-button="inverseOutline"],[data-sidra-button="ghost"]):hover { background: var(--sidra-card-bg); }
+.sidra-public-content [data-sidra-button="danger"] { color: var(--sidra-action-text); }
+.sidra-public-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),select,textarea):not(:where(.sidra-media-card,.sidra-media-card *)) {
+  background: var(--sidra-page-bg);
+  color: var(--sidra-body-text);
+  border-color: var(--sidra-card-border);
+  border-radius: var(--radius-sm);
+}
+.sidra-public-content :is(input,select,textarea)::placeholder { color: var(--sidra-heading); opacity: .68; }
+.sidra-public-content :is(input,select,textarea):focus-visible { outline-color: var(--sidra-heading); }
+/* Remove only decorative ambient blobs in informational layouts. */
+.sidra-public-content [aria-hidden="true"][class~="pointer-events-none"][class*="blur-"]:not(:where(.sidra-media-card,.sidra-media-card *)) { display:none; }
