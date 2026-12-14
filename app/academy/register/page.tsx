@@ -2,10 +2,9 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { createUserWithEmailAndPassword, sendEmailVerification, updateProfile } from "firebase/auth";
 import { AcademyStatusMessage } from "@/components/academy/AcademyStatusMessage";
 import { academyApi } from "@/lib/academy/client";
-import { loginWithGoogle } from "@/services/authService";
+import { loginWithGoogle, registerAcademyIdentity } from "@/services/authService";
 import { requireFirebaseServices } from "@/services/firebaseClient";
 
 const categories = ["Resin Art","Handmade Craft","Design","Fashion","Beauty","Digital Skills","Business","Other"];
@@ -85,10 +84,7 @@ export default function AcademyRegisterPage(): React.JSX.Element {
     if (!ready || busy || signedIn) return;
     setBusy(true); setMessage("");
     try {
-      const { auth } = requireFirebaseServices();
-      const credential = await createUserWithEmailAndPassword(auth, form.email.trim().toLowerCase(), form.password);
-      await updateProfile(credential.user, { displayName: form.contactName.trim() });
-      await sendEmailVerification(credential.user);
+      await registerAcademyIdentity(form.email, form.password, form.contactName);
       setSignedIn(true);
       setTone("success");
       setMessage("Sidra account created. Verify your email, return here and activate the Academy partnership.");

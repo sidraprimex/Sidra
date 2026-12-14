@@ -1,9 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { onAuthStateChanged } from "firebase/auth";
+import { subscribeToAuthState } from "@/services/authService";
 import { academyApi } from "@/lib/academy/client";
-import { requireFirebaseServices } from "@/services/firebaseClient";
 import type { AcademyDashboardData } from "@/types/academy";
 
 export function useAcademyDashboard() {
@@ -21,8 +20,7 @@ export function useAcademyDashboard() {
   }, []);
 
   useEffect(() => {
-    const { auth } = requireFirebaseServices();
-    return onAuthStateChanged(auth, (user) => {
+    return subscribeToAuthState((user) => {
       if (!user) {
         setData(null);
         setMessage("Please sign in to your Academy Partner account.");
