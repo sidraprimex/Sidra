@@ -1,5 +1,6 @@
 "use client";
 
+import { SidraLogo } from "@/components/layout/SidraLogo";
 import { FormEvent, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
@@ -42,6 +43,7 @@ export default function JoinAcademyPage(): React.JSX.Element {
   return (
     <main className="min-h-screen sidra-page px-5 pb-20 pt-28">
       <form onSubmit={submit} className="mx-auto grid max-w-xl gap-5 sidra-surface rounded-3xl border p-7">
+        <SidraLogo size={64} />
         <p className="text-xs uppercase tracking-[0.28em] text-[#C8A96A]">Academy referral</p>
         <h1 className="font-serif text-4xl">Register your interest with Sidra.</h1>
         <p className="text-sm leading-7 text-[#CFC6B7]">

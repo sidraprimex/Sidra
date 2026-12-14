@@ -99,6 +99,52 @@ try {
     await page.goto(base + "/about#founder", { waitUntil: "domcontentloaded", timeout: 45000 });
     assert.equal(await page.locator("#founder").count(), 1);
     assert.equal(await page.locator("#founder h2").evaluate(el => getComputedStyle(el).color), "rgb(248, 244, 240)", "about founder contrast");
+    // The official logo must load, fit without stretching, and link home.
+    for (const route of ["/", "/about", "/pricing", "/login", "/academy/login"]) {
+      await page.goto(base + route, { waitUntil: "domcontentloaded", timeout: 45000 });
+      const skipOpening = page.getByRole("button", { name: "Skip", exact: true });
+      if (await skipOpening.isVisible()) await skipOpening.click();
+      const logo = page.locator(".sidra-official-logo").first();
+      await logo.waitFor({ state: "visible" });
+      await logo.evaluate(el => el.decode());
+      const dimensions = await logo.evaluate(el => ({ nw: el.naturalWidth, nh: el.naturalHeight, width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height }));
+      assert.equal(dimensions.nw, 320, route + " logo image width");
+      assert.equal(dimensions.nh, 320, route + " logo image height");
+      assert.ok(Math.abs(dimensions.width - dimensions.height) < 2, route + " undistorted logo");
+      assert.ok(await page.locator('a[aria-label="Sidra Jewels home"][href="/"]').count(), route + " logo links home");
+      console.log("PASS", viewport.width, route, "official logo loaded and linked");
+    }
+    await page.goto(base + "/", { waitUntil: "domcontentloaded", timeout: 45000 });
+    const skipLogoFilm = page.getByRole("button", { name: "Skip", exact: true });
+    if (await skipLogoFilm.isVisible()) await skipLogoFilm.click();
+    for (const section of [page.locator("main #founder"),page.locator("footer.sidra-footer")]) {
+      const logo = section.locator(".sidra-official-logo");
+      await logo.evaluate(el => el.decode());
+      assert.equal(await logo.evaluate(el => el.naturalWidth), 320);
+    }
+    if (viewport.width < 768) {
+      const menu = page.locator('button[aria-controls="mobile-navigation"]');
+      if (await menu.count()) {
+        await menu.click();
+        const logo = page.locator("#mobile-navigation .sidra-official-logo");
+        await logo.waitFor({ state: "visible" });
+        await logo.evaluate(el => el.decode());
+        assert.equal(await logo.evaluate(el => el.naturalWidth), 320);
+        await page.getByRole("button", { name: "Close navigation menu" }).click();
+      }
+    }
+    for (const [url, size] of [["/icon",48],["/apple-icon",180],["/brand/logo.png",320],["/brand/icon-192.png",192],["/brand/icon-512.png",512]]) {
+      const response = await page.request.get(base + url);
+      assert.ok(response.ok(), url + " loads");
+      assert.match(response.headers()["content-type"], /image\/png/);
+      const png = await response.body();
+      assert.equal(png.readUInt32BE(16), size, url + " actual width");
+      assert.equal(png.readUInt32BE(20), size, url + " actual height");
+    }
+    const manifest = await (await page.request.get(base + "/manifest.webmanifest")).json();
+    assert.equal(manifest.name, "Sidra Jewels");
+    assert.ok(manifest.icons.some(icon => icon.src === "/brand/icon-512.png"));
+    console.log("PASS", viewport.width, "official brand icons, founder and footer");
     await page.close();
   }
 } finally {

@@ -13,7 +13,9 @@ export const metadata: Metadata = {
   title: { default: "Sidra Jewels | Handmade & Resin Art Marketplace", template: "%s · Sidra Jewels" },
   description: "Sidra Jewels, founded by Syed Afshar Khadri, is part of Khadri Group of Industries. Discover handcrafted goods, resin art and independent seller Studios.",
   applicationName: sidraBrandIdentity.name,
-  openGraph: { siteName: sidraBrandIdentity.name, type: "website", locale: "en_IN" },
+  openGraph: { siteName: sidraBrandIdentity.name, type: "website", locale: "en_IN", images: [{ url: "/brand/logo.png", width: 320, height: 320, alt: "Sidra Jewels official logo" }] },
+  twitter: { card: "summary", images: ["/brand/logo.png"] },
+  manifest: "/manifest.webmanifest",
   robots: { index: true, follow: true },
 };
 

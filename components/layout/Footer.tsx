@@ -1,5 +1,6 @@
 "use client";
 
+import { SidraLogo } from "@/components/layout/SidraLogo";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { foundationContent } from "@/cms/foundationContent";
@@ -20,7 +21,7 @@ export function Footer(): React.JSX.Element {
       <div className="sidra-footer-inner">
         <div className="sidra-footer-top">
           <div className="sidra-footer-brand">
-            <Link href="/" className="sidra-wordmark" aria-label="Sidra Jewels home">SIDRA<span>JEWELS</span></Link>
+            <Link href="/" className="sidra-footer-lockup" aria-label="Sidra Jewels home"><SidraLogo size={86} decorative /><span className="sidra-wordmark">SIDRA<span>JEWELS</span></span></Link>
             <p>{content.brandLine}</p>
             <p className="sidra-footer-parent">Part of {brand.parentOrganization}</p>
           </div>

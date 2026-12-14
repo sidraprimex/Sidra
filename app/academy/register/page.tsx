@@ -1,5 +1,6 @@
 "use client";
 
+import { SidraBrandLink } from "@/components/layout/SidraLogo";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AcademyStatusMessage } from "@/components/academy/AcademyStatusMessage";
@@ -134,6 +135,7 @@ export default function AcademyRegisterPage(): React.JSX.Element {
   return (
     <main className="min-h-screen sidra-page px-5 py-12 text-[var(--color-deep-onyx)]">
       <div className="mx-auto max-w-4xl">
+        <div className="mb-7"><SidraBrandLink size={54} /></div>
         <p className="text-xs font-semibold uppercase tracking-[.28em] text-[var(--color-dusty-rose)]">SIDRA ACADEMY ACTIVATION</p>
         <h1 className="mt-4 font-display text-5xl text-[var(--color-deep-plum)]">Activate your private academy invitation.</h1>
 

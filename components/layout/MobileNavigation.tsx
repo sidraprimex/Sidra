@@ -1,5 +1,6 @@
 "use client";
 
+import { SidraBrandLink } from "@/components/layout/SidraLogo";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -98,12 +99,7 @@ export function MobileNavigation({
 
           <div className="relative mx-auto flex min-h-screen max-w-5xl flex-col">
             <header className="flex h-16 items-center justify-between border-b border-[color:rgba(217,167,176,0.16)] px-4 sm:h-20 sm:px-6">
-              <Link
-                href="/"
-                className="font-display text-[1.15rem] tracking-[0.34em] text-[var(--color-porcelain)] sm:text-[1.35rem]"
-              >
-                SIDRA
-              </Link>
+              <SidraBrandLink tone="light" size={40} onClick={() => setOpen(false)} />
 
               <button
                 type="button"

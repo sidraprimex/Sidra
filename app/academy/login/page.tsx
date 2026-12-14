@@ -1,5 +1,6 @@
 "use client";
 
+import { SidraBrandLink } from "@/components/layout/SidraLogo";
 import Link from "next/link";
 import { useState } from "react";
 import { AcademyStatusMessage } from "@/components/academy/AcademyStatusMessage";
@@ -34,6 +35,7 @@ export default function AcademyLoginPage(): React.JSX.Element {
   return (
     <main className="min-h-screen sidra-page px-5 py-14 text-[var(--color-deep-onyx)]">
       <div className="mx-auto max-w-xl">
+        <div className="mb-7"><SidraBrandLink size={54} /></div>
         <p className="text-xs font-semibold uppercase tracking-[.28em] text-[var(--color-dusty-rose)]">SIDRA ACADEMY PARTNER</p>
         <h1 className="mt-4 font-display text-6xl text-[var(--color-deep-plum)]">Welcome back.</h1>
 

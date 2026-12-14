@@ -1,5 +1,6 @@
 "use client";
 
+import { SidraBrandLink } from "@/components/layout/SidraLogo";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -154,13 +155,7 @@ export function Navigation(): React.JSX.Element {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <Link
-            href="/"
-            aria-label="Sidra home"
-            className="shrink-0 font-display text-[1.15rem] tracking-[0.34em] text-[var(--color-porcelain)] transition hover:text-[var(--color-dusty-rose)] sm:text-[1.35rem]"
-          >
-            SIDRA
-          </Link>
+          <SidraBrandLink tone="light" size={40} compact />
         </div>
 
         <nav

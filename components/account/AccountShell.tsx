@@ -1,5 +1,6 @@
 "use client";
 
+import { SidraBrandLink } from "@/components/layout/SidraLogo";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
@@ -41,7 +42,7 @@ export function AccountShell({ title, eyebrow, children, mode="customer" }: Acco
     <div className="mx-auto w-full max-w-7xl">
       <header className="sticky top-3 z-40 rounded-[1.5rem] border border-[rgba(59,30,53,.12)] bg-[rgba(252,249,246,.92)] p-3 shadow-[0_20px_55px_rgba(59,30,53,.10)] backdrop-blur-xl sm:p-4">
         <div className="flex items-center justify-between gap-3">
-          <Link href="/" className="shrink-0 font-display text-xl tracking-[.28em] text-[var(--color-deep-plum)]">SIDRA</Link>
+          <SidraBrandLink size={40} />
           <div className="flex items-center gap-2">
             <Link href={profileHref} className="hidden min-w-0 items-center gap-3 rounded-full border border-[rgba(59,30,53,.12)] bg-white py-1.5 pl-1.5 pr-4 sm:flex" aria-label="Open profile">
               <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--color-deep-plum)] text-sm font-semibold text-white">
@@ -61,7 +62,7 @@ export function AccountShell({ title, eyebrow, children, mode="customer" }: Acco
       </header>
 
       {mounted && open ? createPortal(<div className="fixed inset-0 z-[300] bg-black/35 backdrop-blur-sm" onClick={()=>setOpen(false)} role="presentation"><aside className="absolute right-0 top-0 flex h-[100dvh] w-[min(88vw,390px)] flex-col overflow-y-auto bg-[#fbf7f3] p-5 shadow-2xl" onClick={e=>e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Dashboard menu">
-        <div className="flex items-center justify-between"><span className="font-display text-2xl tracking-[.22em] text-[var(--color-deep-plum)]">SIDRA</span><button onClick={()=>setOpen(false)} className="grid h-11 w-11 place-items-center rounded-full border border-black/10" aria-label="Close menu">✕</button></div>
+        <div className="flex items-center justify-between"><SidraBrandLink size={44} onClick={() => setOpen(false)} /><button onClick={()=>setOpen(false)} className="grid h-11 w-11 place-items-center rounded-full border border-black/10" aria-label="Close menu">✕</button></div>
         <Link href={profileHref} onClick={()=>setOpen(false)} className="mt-7 flex items-center gap-3 rounded-2xl border border-black/8 bg-white/70 p-3">
           <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--color-deep-plum)] font-semibold text-white">
             {profilePhoto ? <>

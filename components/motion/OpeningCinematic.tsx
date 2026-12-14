@@ -1,5 +1,6 @@
 "use client";
 
+import { SidraLogo } from "@/components/layout/SidraLogo";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 
@@ -91,9 +92,10 @@ export function OpeningCinematic(): React.JSX.Element | null {
             Welcome to
           </p>
 
-          <h1 className="mt-2 font-display text-[clamp(3rem,11vw,6rem)] leading-none tracking-[0.16em]">
-            SIDRA
-          </h1>
+          <div className="sidra-opening-brand">
+            <SidraLogo size={64} decorative />
+            <h1 className="font-display text-[clamp(2.5rem,8vw,5rem)] leading-none tracking-[0.16em]">SIDRA</h1>
+          </div>
 
           <p className="mt-3 text-sm leading-7 text-white/76 sm:text-base">
             A marketplace of curated resin art, bespoke decor and quiet luxury.
