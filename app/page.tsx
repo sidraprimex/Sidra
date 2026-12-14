@@ -1,4 +1,3 @@
-import { SellerPricingSection } from "@/components/homepage/SellerPricingSection";
 import { AcademyHomeCTA } from "@/components/academy/AcademyHomeCTA";
 import { HomepageRenderer } from "@/components/homepage/HomepageRenderer";
 import { getHomepageExperienceData } from "@/services/homepageExperienceService";
@@ -11,7 +10,6 @@ export default async function HomePage(): Promise<React.JSX.Element> {
   return (
     <main>
       <HomepageRenderer experience={experience} />
-      <SellerPricingSection />
       <AcademyHomeCTA />
     </main>
   );

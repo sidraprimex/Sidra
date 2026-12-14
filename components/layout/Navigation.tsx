@@ -121,7 +121,8 @@ export function Navigation(): React.JSX.Element {
     (item) => item.enabled && item.id !== "pricing" && !["/pricing", "/#seller-pricing", "#seller-pricing"].includes(item.href),
   );
   // Keep public seller pricing discoverable even when an older CMS navigation is loaded.
-  enabledItems.push({ id: "pricing", label: "Pricing", href: "/pricing", enabled: true });
+  const aboutIndex = enabledItems.findIndex((item) => item.href === "/about");
+  enabledItems.splice(aboutIndex < 0 ? enabledItems.length : aboutIndex, 0, { id: "pricing", label: "Pricing", href: "/pricing", enabled: true });
 
 
   const showBackButton = pathname !== "/";
@@ -147,8 +148,8 @@ export function Navigation(): React.JSX.Element {
     <header
       className={`fixed inset-x-0 top-0 z-40 transition duration-slow ease-luxury ${
         solid
-          ? "border-b border-[color:rgba(213,189,159,0.18)] bg-[color:rgba(28,28,28,0.88)] backdrop-blur-xl"
-          : "bg-[linear-gradient(180deg,rgba(28,28,28,0.92),rgba(28,28,28,0.42),transparent)]"
+          ? "border-b border-[color:rgba(217,167,176,0.18)] bg-[color:rgba(59,30,53,0.88)] backdrop-blur-xl"
+          : "bg-[linear-gradient(180deg,rgba(59,30,53,0.92),rgba(59,30,53,0.42),transparent)]"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6 lg:px-8">
@@ -156,7 +157,7 @@ export function Navigation(): React.JSX.Element {
           <Link
             href="/"
             aria-label="Sidra home"
-            className="shrink-0 font-display text-[1.15rem] tracking-[0.34em] text-[var(--color-porcelain)] transition hover:text-[var(--color-champagne)] sm:text-[1.35rem]"
+            className="shrink-0 font-display text-[1.15rem] tracking-[0.34em] text-[var(--color-porcelain)] transition hover:text-[var(--color-dusty-rose)] sm:text-[1.35rem]"
           >
             SIDRA
           </Link>
@@ -178,12 +179,12 @@ export function Navigation(): React.JSX.Element {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
-          <Link href="/academy-partnership" className="inline-flex min-h-10 items-center justify-center rounded-full border border-[color:rgba(213,189,159,0.35)] px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[var(--color-porcelain)] transition hover:border-[var(--color-champagne)]">Academy Partnership</Link>
+          <Link href="/academy-partnership" className="inline-flex min-h-10 items-center justify-center rounded-full border border-[color:rgba(217,167,176,0.35)] px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[var(--color-porcelain)] transition hover:border-[var(--color-dusty-rose)]">Academy Partnership</Link>
           <Link href="/academy/login" className="inline-flex min-h-10 items-center justify-center px-2 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-white/78 transition hover:text-[var(--color-porcelain)]">Academy Login</Link>
 
           <Link
             href="/sell-on-sidra"
-            className="inline-flex min-h-10 items-center justify-center rounded-full border border-[color:rgba(213,189,159,0.35)] bg-[color:rgba(59,30,53,0.55)] px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-porcelain)] transition hover:border-[var(--color-champagne)] hover:bg-[color:rgba(59,30,53,0.84)]"
+            className="inline-flex min-h-10 items-center justify-center rounded-full border border-[color:rgba(217,167,176,0.35)] bg-[color:rgba(59,30,53,0.55)] px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-porcelain)] transition hover:border-[var(--color-dusty-rose)] hover:bg-[color:rgba(59,30,53,0.84)]"
           >
             Open a Studio
           </Link>
@@ -205,7 +206,7 @@ export function Navigation(): React.JSX.Element {
               <button
                 type="button"
                 onClick={() => void handleLogout()}
-                className="inline-flex min-h-10 items-center justify-center rounded-full border border-[color:rgba(213,189,159,0.35)] px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[var(--color-porcelain)] transition hover:border-[var(--color-champagne)]"
+                className="inline-flex min-h-10 items-center justify-center rounded-full border border-[color:rgba(217,167,176,0.35)] px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[var(--color-porcelain)] transition hover:border-[var(--color-dusty-rose)]"
               >
                 Log out
               </button>
@@ -221,7 +222,7 @@ export function Navigation(): React.JSX.Element {
 
               <Link
                 href="/register"
-                className="inline-flex min-h-10 items-center justify-center rounded-full bg-[var(--color-champagne)] px-4 py-2 text-[0.72rem] font-semibold text-[var(--color-deep-onyx)] transition hover:opacity-90"
+                className="inline-flex min-h-10 items-center justify-center rounded-full bg-[var(--color-dusty-rose)] px-4 py-2 text-[0.72rem] font-semibold text-[var(--color-deep-onyx)] transition hover:opacity-90"
               >
                 Create Account
               </Link>
@@ -234,7 +235,7 @@ export function Navigation(): React.JSX.Element {
             <button
               type="button"
               onClick={goBack}
-              className="inline-flex min-h-10 items-center justify-center rounded-full border border-[color:rgba(213,189,159,0.3)] bg-[color:rgba(59,30,53,0.58)] px-3.5 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-porcelain)] backdrop-blur-xl transition hover:border-[var(--color-champagne)] hover:bg-[color:rgba(59,30,53,0.82)]"
+              className="inline-flex min-h-10 items-center justify-center rounded-full border border-[color:rgba(217,167,176,0.3)] bg-[color:rgba(59,30,53,0.58)] px-3.5 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-porcelain)] backdrop-blur-xl transition hover:border-[var(--color-dusty-rose)] hover:bg-[color:rgba(59,30,53,0.82)]"
             >
               Back
             </button>

@@ -8,7 +8,7 @@ export function BrandIdentity({ footer = false }: { readonly footer?: boolean })
       <p>Founder &amp; Owner: <strong>{brand.founder}</strong></p>
       <p>Business email: <a className="break-all underline underline-offset-4" href={`mailto:${brand.email}`}>{brand.email}</a></p>
       <p>WhatsApp: <a className="underline underline-offset-4" href={brand.whatsappUrl}>{brand.whatsappDisplay}</a></p>
-      {footer ? <Link className="underline underline-offset-4" href="/about">About Sidra Jewels</Link> : null}
+      {footer ? <Link className="underline underline-offset-4" href="/about#founder">About Sidra Jewels</Link> : null}
     </div>
   );
 }

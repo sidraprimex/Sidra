@@ -73,7 +73,7 @@ export function MobileNavigation({
         onClick={() => {
           setOpen(true);
         }}
-        className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[color:rgba(213,189,159,0.28)] bg-[color:rgba(28,28,28,0.48)] px-3.5 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-porcelain)] backdrop-blur-md"
+        className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[color:rgba(217,167,176,0.28)] bg-[color:rgba(59,30,53,0.48)] px-3.5 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-porcelain)] backdrop-blur-md"
         aria-expanded={open}
         aria-controls="mobile-navigation"
         aria-label="Open navigation menu"
@@ -89,15 +89,15 @@ export function MobileNavigation({
       {open && mounted ? createPortal(
         <div
           id="mobile-navigation"
-          className="fixed inset-0 z-50 overflow-y-auto bg-[var(--color-deep-onyx)] text-[var(--color-porcelain)]"
+          className="fixed inset-0 z-50 overflow-y-auto bg-[var(--color-deep-plum)] text-[var(--color-porcelain)]"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(217,167,176,0.16),transparent_26%),radial-gradient(circle_at_left,rgba(213,189,159,0.12),transparent_24%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(217,167,176,0.16),transparent_26%),radial-gradient(circle_at_left,rgba(217,167,176,0.12),transparent_24%)]"
           />
 
           <div className="relative mx-auto flex min-h-screen max-w-5xl flex-col">
-            <header className="flex h-16 items-center justify-between border-b border-[color:rgba(213,189,159,0.16)] px-4 sm:h-20 sm:px-6">
+            <header className="flex h-16 items-center justify-between border-b border-[color:rgba(217,167,176,0.16)] px-4 sm:h-20 sm:px-6">
               <Link
                 href="/"
                 className="font-display text-[1.15rem] tracking-[0.34em] text-[var(--color-porcelain)] sm:text-[1.35rem]"
@@ -110,7 +110,7 @@ export function MobileNavigation({
                 onClick={() => {
                   setOpen(false);
                 }}
-                className="inline-flex min-h-10 items-center rounded-full border border-[color:rgba(213,189,159,0.3)] px-4 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-porcelain)]"
+                className="inline-flex min-h-10 items-center rounded-full border border-[color:rgba(217,167,176,0.3)] px-4 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-porcelain)]"
                 aria-label="Close navigation menu"
               >
                 Close
@@ -118,7 +118,7 @@ export function MobileNavigation({
             </header>
 
             <div className="flex flex-1 flex-col px-4 pb-8 pt-6 sm:px-6">
-              <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[var(--color-champagne)]">
+              <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[var(--color-dusty-rose)]">
                 Explore Sidra
               </p>
 
@@ -127,7 +127,7 @@ export function MobileNavigation({
                   <Link
                     key={item.id}
                     href={item.href}
-                    className="group flex items-center justify-between rounded-[1.35rem] border border-[color:rgba(213,189,159,0.14)] bg-[color:rgba(59,30,53,0.18)] px-4 py-4 transition hover:border-[color:rgba(213,189,159,0.3)] hover:bg-[color:rgba(59,30,53,0.34)]"
+                    className="group flex items-center justify-between rounded-[1.35rem] border border-[color:rgba(217,167,176,0.14)] bg-[color:rgba(59,30,53,0.18)] px-4 py-4 transition hover:border-[color:rgba(217,167,176,0.3)] hover:bg-[color:rgba(59,30,53,0.34)]"
                   >
                     <span className="font-display text-[clamp(1.9rem,9vw,3.2rem)] leading-none text-[var(--color-porcelain)]">
                       {item.label}
@@ -135,7 +135,7 @@ export function MobileNavigation({
 
                     <span
                       aria-hidden="true"
-                      className="text-[1rem] text-[var(--color-champagne)] transition group-hover:translate-x-1"
+                      className="text-[1rem] text-[var(--color-dusty-rose)] transition group-hover:translate-x-1"
                     >
                       ↗
                     </span>
@@ -143,8 +143,8 @@ export function MobileNavigation({
                 ))}
               </nav>
 
-              <div className="mt-6 rounded-[1.5rem] border border-[color:rgba(213,189,159,0.16)] bg-[color:rgba(59,30,53,0.78)] p-5">
-                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[var(--color-champagne)]">
+              <div className="mt-6 rounded-[1.5rem] border border-[color:rgba(217,167,176,0.16)] bg-[color:rgba(59,30,53,0.78)] p-5">
+                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[var(--color-dusty-rose)]">
                   Resin artists
                 </p>
 
@@ -154,18 +154,18 @@ export function MobileNavigation({
 
                 <Link
                   href="/sell-on-sidra"
-                  className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[color:rgba(213,189,159,0.35)] px-5 py-3 text-[0.78rem] font-semibold text-[var(--color-porcelain)]"
+                  className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[color:rgba(217,167,176,0.35)] px-5 py-3 text-[0.78rem] font-semibold text-[var(--color-porcelain)]"
                 >
                   Open Your Studio
                 </Link>
               </div>
 
-              <div className="mt-4 rounded-[1.5rem] border border-[color:rgba(213,189,159,0.16)] bg-[color:rgba(59,30,53,0.46)] p-5">
-                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[var(--color-champagne)]">Academy partners</p>
+              <div className="mt-4 rounded-[1.5rem] border border-[color:rgba(217,167,176,0.16)] bg-[color:rgba(59,30,53,0.46)] p-5">
+                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-[var(--color-dusty-rose)]">Academy partners</p>
                 <p className="mt-3 text-sm leading-7 text-white/72">Join from a private Academy invitation or return to your Academy dashboard.</p>
                 <div className="mt-5 grid gap-2 sm:grid-cols-2">
-                  <Link href="/academy-partnership" className="inline-flex min-h-11 items-center justify-center rounded-full border border-[color:rgba(213,189,159,0.35)] px-5 py-3 text-[0.78rem] font-semibold text-[var(--color-porcelain)]">Academy Partnership</Link>
-                  <Link href="/academy/login" className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--color-champagne)] px-5 py-3 text-[0.78rem] font-semibold text-[var(--color-deep-onyx)]">Academy Login</Link>
+                  <Link href="/academy-partnership" className="inline-flex min-h-11 items-center justify-center rounded-full border border-[color:rgba(217,167,176,0.35)] px-5 py-3 text-[0.78rem] font-semibold text-[var(--color-porcelain)]">Academy Partnership</Link>
+                  <Link href="/academy/login" className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--color-dusty-rose)] px-5 py-3 text-[0.78rem] font-semibold text-[var(--color-deep-onyx)]">Academy Login</Link>
                 </div>
               </div>
 
@@ -185,7 +185,7 @@ export function MobileNavigation({
                     <button
                       type="button"
                       onClick={() => void handleLogout()}
-                      className="inline-flex min-h-12 items-center justify-center rounded-full border border-[color:rgba(213,189,159,0.22)] px-5 py-3 text-[0.82rem] font-semibold text-[var(--color-porcelain)]"
+                      className="inline-flex min-h-12 items-center justify-center rounded-full border border-[color:rgba(217,167,176,0.22)] px-5 py-3 text-[0.82rem] font-semibold text-[var(--color-porcelain)]"
                     >
                       Log out
                     </button>
@@ -194,14 +194,14 @@ export function MobileNavigation({
                   <>
                     <Link
                       href="/login"
-                      className="inline-flex min-h-12 items-center justify-center rounded-full border border-[color:rgba(213,189,159,0.22)] px-5 py-3 text-[0.82rem] font-semibold text-[var(--color-porcelain)]"
+                      className="inline-flex min-h-12 items-center justify-center rounded-full border border-[color:rgba(217,167,176,0.22)] px-5 py-3 text-[0.82rem] font-semibold text-[var(--color-porcelain)]"
                     >
                       Sign In
                     </Link>
 
                     <Link
                       href="/register"
-                      className="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--color-champagne)] px-5 py-3 text-[0.82rem] font-semibold text-[var(--color-deep-onyx)]"
+                      className="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--color-dusty-rose)] px-5 py-3 text-[0.82rem] font-semibold text-[var(--color-deep-onyx)]"
                     >
                       Create Account
                     </Link>
