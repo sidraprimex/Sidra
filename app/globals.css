@@ -176,7 +176,9 @@ h6 {
 }
 
 /* Quiet luxury: porcelain editorial spaces; image cards retain contrast. */
-.sidra-home-section > div > header { color: var(--color-deep-plum); }
+.sidra-home-section > div > header,
+.sidra-home-section > div > header h2,
+.sidra-home-section > div > header h3 { color: var(--color-deep-plum); }
 .sidra-home-section > div > header p { color: var(--color-deep-onyx); }
 .sidra-home-section > div > header a { color: var(--color-deep-plum); border-color: rgba(59,30,53,.35); }
 .sidra-home-section > div > header a:hover { background: var(--color-deep-plum); color: var(--color-porcelain); }

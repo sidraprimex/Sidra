@@ -203,7 +203,7 @@ export function FeaturedStudiosBlock({
     <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 sidra-home-section bg-ivory-100 px-5 py-20 text-ivory-100 sm:px-8 lg:py-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-0 h-[32rem] w-[32rem] rounded-full bg-gold-500/5 blur-3xl"
+        className="pointer-events-none absolute -left-40 top-0 h-[32rem] w-[32rem] rounded-full bg-transparent"
       />
 
       <div className="relative mx-auto w-full min-w-0 max-w-7xl">
@@ -546,7 +546,7 @@ export function SignatureCategoriesBlock({
     <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 sidra-home-section bg-ivory-100 px-5 py-20 text-ivory-100 sm:px-8 lg:py-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 bottom-0 h-[34rem] w-[34rem] rounded-full bg-gold-500/5 blur-3xl"
+        className="pointer-events-none absolute -left-40 bottom-0 h-[34rem] w-[34rem] rounded-full bg-transparent"
       />
 
       <div className="relative mx-auto w-full min-w-0 max-w-7xl">
@@ -889,7 +889,7 @@ export function NewArrivalsBlock({
     <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 sidra-home-section bg-ivory-100 px-5 py-20 text-ivory-100 sm:px-8 lg:py-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 -top-20 h-[34rem] w-[34rem] rounded-full bg-gold-500/5 blur-3xl"
+        className="pointer-events-none absolute -left-40 -top-20 h-[34rem] w-[34rem] rounded-full bg-transparent"
       />
 
       <div className="relative mx-auto w-full min-w-0 max-w-7xl">
@@ -1080,12 +1080,12 @@ export function CustomOrderBannerBlock({
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-8 h-72 w-72 rounded-full border border-gold-500/15 bg-gold-500/5 blur-2xl"
+        className="pointer-events-none absolute -left-24 top-8 h-72 w-72 rounded-full border border-gold-500/15 bg-transparent"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full border border-gold-500/10 bg-gold-500/5 blur-3xl"
+        className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full border border-gold-500/10 bg-transparent"
       />
 
       <div className="relative mx-auto grid w-full min-w-0 max-w-7xl overflow-hidden rounded-lg border border-gold-500/25 bg-charcoal-800/70 shadow-modal backdrop-blur md:grid-cols-[minmax(0,1.15fr)_minmax(20rem,.85fr)]">
@@ -1866,7 +1866,7 @@ export function TestimonialsBlock({
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full border border-gold-500/15 bg-gold-500/5 blur-2xl transition duration-cinematic group-hover:scale-125"
+                  className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full border border-gold-500/15 bg-transparent transition duration-cinematic group-hover:scale-125"
                 />
 
                 <article className="relative flex w-full flex-col">
