@@ -40,7 +40,7 @@ export function LegalPolicyPage({
     : null;
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(217,167,176,.18),transparent_30%),linear-gradient(180deg,#fbf8f5,#f4ebe8)] px-5 pb-16 pt-28 text-[var(--color-deep-onyx)] sm:px-8 sm:pt-32">
+    <main className="min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(217,167,176,.18),transparent_30%),linear-gradient(180deg,#f8f4f0,#f8f4f0)] px-5 pb-16 pt-28 text-[var(--color-deep-onyx)] sm:px-8 sm:pt-32">
       <article className="mx-auto max-w-5xl rounded-[var(--radius-lg)] border border-[rgba(59,30,53,.12)] bg-white/80 p-6 shadow-[0_26px_75px_rgba(59,30,53,.08)] sm:p-10 lg:p-14">
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--color-dusty-rose)]">
           {override?.eyebrow ?? eyebrow}
@@ -50,7 +50,7 @@ export function LegalPolicyPage({
           {override?.title ?? title}
         </h1>
 
-        <div className="mt-10 space-y-7 text-base leading-8 text-[rgba(31,24,29,.78)]">
+        <div className="mt-10 space-y-7 text-base leading-8 text-[rgba(59,30,53,.78)]">
           {paragraphs
             ? paragraphs.map((paragraph, index) => (
                 <p key={`${index}-${paragraph}`}>

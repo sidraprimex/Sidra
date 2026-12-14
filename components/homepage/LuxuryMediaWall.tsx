@@ -131,12 +131,12 @@ export function LuxuryMediaWall({ images = [] }: { readonly images?: readonly st
             A living wall of extraordinary craft.
           </h2>
 
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-[color:rgba(28,28,28,0.7)] sm:text-lg">
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-[color:rgba(59,30,53,0.7)] sm:text-lg">
             Preview selected resin artworks.
             Open any piece to explore the complete collection.
           </p>
 
-          <div className="relative mt-10 overflow-hidden rounded-[1.8rem] border border-[color:rgba(213,189,159,0.42)] bg-[linear-gradient(145deg,rgba(59,30,53,0.98),rgba(28,28,28,0.98))] p-3 shadow-[0_28px_90px_rgba(59,30,53,0.2)] sm:p-5">
+          <div className="relative mt-10 overflow-hidden rounded-[1.8rem] border border-[color:rgba(217,167,176,0.42)] bg-[linear-gradient(145deg,rgba(59,30,53,0.98),rgba(59,30,53,0.98))] p-3 shadow-[0_28px_90px_rgba(59,30,53,0.2)] sm:p-5">
             <div className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
               {previewImages.map(
                 (src, index) => (
@@ -146,7 +146,7 @@ export function LuxuryMediaWall({ images = [] }: { readonly images?: readonly st
                     onClick={() =>
                       openImage(src)
                     }
-                    className={`group relative min-w-0 overflow-hidden rounded-[1.15rem] border border-white/10 bg-white/5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-champagne)] ${
+                    className={`group relative min-w-0 overflow-hidden rounded-[1.15rem] border border-white/10 bg-white/5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-dusty-rose)] ${
                       index === 0 ||
                       index === 7
                         ? "col-span-2 aspect-[16/10]"
@@ -161,10 +161,10 @@ export function LuxuryMediaWall({ images = [] }: { readonly images?: readonly st
                       className="object-cover transition duration-1000 ease-[var(--ease-luxury)] group-hover:scale-[1.04]"
                     />
 
-                    <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_46%,rgba(28,28,28,0.82))]" />
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_46%,rgba(59,30,53,0.82))]" />
 
                     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3 sm:p-4">
-                      <span className="text-[0.58rem] font-semibold uppercase tracking-[0.17em] text-[var(--color-champagne)]">
+                      <span className="text-[0.58rem] font-semibold uppercase tracking-[0.17em] text-[var(--color-dusty-rose)]">
                         View artwork
                       </span>
 
@@ -186,7 +186,7 @@ export function LuxuryMediaWall({ images = [] }: { readonly images?: readonly st
                 onClick={() =>
                   setShowAll(true)
                 }
-                className="inline-flex min-h-13 items-center justify-center rounded-full bg-[var(--color-champagne)] px-7 py-3 text-sm font-semibold text-[var(--color-deep-onyx)] transition duration-300 hover:bg-[var(--color-porcelain)]"
+                className="inline-flex min-h-13 items-center justify-center rounded-full bg-[var(--color-dusty-rose)] px-7 py-3 text-sm font-semibold text-[var(--color-deep-onyx)] transition duration-300 hover:bg-[var(--color-porcelain)]"
               >
                 Explore All Art
                 <span
@@ -203,15 +203,15 @@ export function LuxuryMediaWall({ images = [] }: { readonly images?: readonly st
 
       {mounted && showAll ? createPortal(
         <div
-          className="fixed inset-0 z-[280] overflow-y-auto overscroll-contain bg-[color:rgba(28,28,28,0.96)] px-3 py-3 backdrop-blur-xl sm:px-8 sm:py-5"
+          className="fixed inset-0 z-[280] overflow-y-auto overscroll-contain bg-[color:rgba(59,30,53,0.96)] px-3 py-3 backdrop-blur-xl sm:px-8 sm:py-5"
           role="dialog"
           aria-modal="true"
           aria-label="Explore all Sidra artwork"
         >
           <div className="mx-auto w-full max-w-7xl">
-            <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-[color:rgba(28,28,28,0.88)] py-4 backdrop-blur-xl">
+            <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-[color:rgba(59,30,53,0.88)] py-4 backdrop-blur-xl">
               <div>
-                <p className="text-[0.62rem] uppercase tracking-[0.24em] text-[var(--color-champagne)]">
+                <p className="text-[0.62rem] uppercase tracking-[0.24em] text-[var(--color-dusty-rose)]">
                   Sidra collection
                 </p>
 
@@ -255,9 +255,9 @@ export function LuxuryMediaWall({ images = [] }: { readonly images?: readonly st
                       className="object-cover transition duration-700 group-hover:scale-[1.035]"
                     />
 
-                    <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(28,28,28,0.76))]" />
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(59,30,53,0.76))]" />
 
-                    <span className="absolute bottom-3 left-3 text-[0.56rem] uppercase tracking-[0.16em] text-[var(--color-champagne)]">
+                    <span className="absolute bottom-3 left-3 text-[0.56rem] uppercase tracking-[0.16em] text-[var(--color-dusty-rose)]">
                       Open art
                     </span>
                   </button>
@@ -270,7 +270,7 @@ export function LuxuryMediaWall({ images = [] }: { readonly images?: readonly st
 
       {mounted && selectedImage ? createPortal(
         <div
-          className="fixed inset-0 z-[300] flex items-center justify-center overflow-hidden bg-[color:rgba(28,28,28,0.97)] p-2 backdrop-blur-xl sm:p-8"
+          className="fixed inset-0 z-[300] flex items-center justify-center overflow-hidden bg-[color:rgba(59,30,53,0.97)] p-2 backdrop-blur-xl sm:p-8"
           role="dialog"
           aria-modal="true"
           aria-label="Artwork viewer"
@@ -305,8 +305,8 @@ export function LuxuryMediaWall({ images = [] }: { readonly images?: readonly st
               className="object-contain"
             />
 
-            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[linear-gradient(180deg,transparent,rgba(28,28,28,0.88))] px-5 pb-5 pt-16">
-              <p className="text-[0.62rem] uppercase tracking-[0.2em] text-[var(--color-champagne)]">
+            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[linear-gradient(180deg,transparent,rgba(59,30,53,0.88))] px-5 pb-5 pt-16">
+              <p className="text-[0.62rem] uppercase tracking-[0.2em] text-[var(--color-dusty-rose)]">
                 Sidra resin artwork
               </p>
 

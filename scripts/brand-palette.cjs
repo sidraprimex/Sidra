@@ -19,6 +19,7 @@ function choose(rgb, prop) {
 function hex(rgb) { return rgb.map(n => n.toString(16).padStart(2,"0")).join(""); }
 function normalizeColourValue(value, prop) {
   if (/url\s*\(/i.test(value)) return value;
+  if (/background|shadow|gradient|--tw-gradient/i.test(prop)) value = value.replace(/--color-deep-onyx\b/g, "--color-deep-plum");
   return value.replace(/#([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{4}|[0-9a-f]{3})(?![0-9a-f])/gi, (whole, digits) => {
     const expanded = digits.length <= 4 ? [...digits].map(x=>x+x).join("") : digits;
     const rgb = [0,2,4].map(i=>parseInt(expanded.slice(i,i+2),16));

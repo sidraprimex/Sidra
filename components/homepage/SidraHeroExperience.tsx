@@ -111,7 +111,7 @@ export function SidraHeroExperience({
   ]);
 
   return (
-    <section className="relative min-h-[100svh] w-full overflow-hidden bg-[var(--color-deep-onyx)] text-[var(--color-porcelain)] md:min-h-[78svh] lg:min-h-[82svh]">
+    <section className="relative min-h-[100svh] w-full overflow-hidden bg-[var(--color-deep-plum)] text-[var(--color-porcelain)] md:min-h-[78svh] lg:min-h-[82svh]">
       <motion.div
         key={selectedImage}
         initial={{ opacity: 0, scale: 1.08 }}
@@ -149,12 +149,12 @@ export function SidraHeroExperience({
         )}
       </motion.div>
 
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(28,28,28,0.12),rgba(59,30,53,0.38)_46%,rgba(28,28,28,0.94))] md:bg-[linear-gradient(90deg,rgba(28,28,28,0.95),rgba(59,30,53,0.62)_54%,rgba(28,28,28,0.15))]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_28%,rgba(217,167,176,0.16),transparent_30%),radial-gradient(circle_at_24%_76%,rgba(213,189,159,0.13),transparent_28%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(59,30,53,0.12),rgba(59,30,53,0.38)_46%,rgba(59,30,53,0.94))] md:bg-[linear-gradient(90deg,rgba(59,30,53,0.95),rgba(59,30,53,0.62)_54%,rgba(59,30,53,0.15))]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_28%,rgba(217,167,176,0.16),transparent_30%),radial-gradient(circle_at_24%_76%,rgba(217,167,176,0.13),transparent_28%)]" />
 
       <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl items-end px-4 pb-12 pt-24 sm:px-8 sm:pb-20 md:min-h-[78svh] lg:min-h-[82svh] lg:px-12 lg:pb-20">
         <div className="w-full min-w-0 max-w-4xl">
-          <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[var(--color-champagne)] sm:text-xs">
+          <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[var(--color-dusty-rose)] sm:text-xs">
             {greeting}
           </p>
 
@@ -180,7 +180,7 @@ export function SidraHeroExperience({
                 secondaryCtaHref,
                 "/collections",
               )}
-              className="inline-flex min-h-13 w-full items-center justify-center rounded-[1rem] border border-[color:rgba(213,189,159,0.5)] bg-[color:rgba(28,28,28,0.52)] px-6 py-3 text-sm font-semibold text-[var(--color-porcelain)] backdrop-blur-xl transition hover:bg-[var(--color-deep-plum)] sm:w-auto"
+              className="inline-flex min-h-13 w-full items-center justify-center rounded-[1rem] border border-[color:rgba(217,167,176,0.5)] bg-[color:rgba(59,30,53,0.52)] px-6 py-3 text-sm font-semibold text-[var(--color-porcelain)] backdrop-blur-xl transition hover:bg-[var(--color-deep-plum)] sm:w-auto"
             >
               {secondaryCtaLabel}
             </Link>
