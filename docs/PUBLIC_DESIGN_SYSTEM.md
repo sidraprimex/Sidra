@@ -1,0 +1,37 @@
+# Sidra public design system
+
+All public information and commerce pages use the same design roles. The
+homepage cinematic film, changing hero artwork and slow-motion background are
+not replaced by the public-page canvas. Photographic artwork is not recoloured;
+text-over-image cards remain readable. Authenticated admin, seller, buyer and
+academy dashboards retain their dedicated layouts and workflows.
+
+| Role | Source |
+| --- | --- |
+| Page background | Porcelain #F8F4F0 |
+| Card and form surface | Porcelain mixed with 12% Dusty Rose #D9A7B0 |
+| Headings, primary actions, navigation and footer | Deep Plum #3B1E35 |
+| Body text | Deep Onyx #1C1C1C |
+| Accent | Dusty Rose #D9A7B0 |
+| Border | Porcelain mixed with 20% Deep Plum |
+| Display typography | Cormorant Garamond Variable |
+| Body typography | Inter Variable |
+
+Tokens live in `styles/tokens.css`; shared public rules live in
+`styles/public-design.css` and are imported by `app/globals.css`.
+`SiteFrame` applies the scope on public routes other than home and on public
+sign-in and academy activation routes. Use `sidra-page`, `sidra-page-band`,
+`sidra-surface`, `sidra-primary` and `sidra-media-card` for new public UI.
+Shared Card and Button components expose semantic styling hooks without changing
+the behavior or visuals of existing private workspaces. Do not add separate
+pink/white/dark page gradients. Individual artist imagery and Studio identity
+are not changed by this system.
+
+## Release smoke checks
+Compare the canvas, surface, typography and action styles at /pricing, /about,
+ /studios, /collections, /custom-orders, /support, /academy-partnership, /privacy,
+ /terms, /sell-on-sidra, /search and public authentication pages on mobile and
+desktop. Follow footer policy links, check readable focus states and ensure media
+cards retain contrast. On home, confirm the original opening film, randomized
+hero and animated background still run. Test forms and navigation without making
+real payment transactions.

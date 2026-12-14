@@ -172,7 +172,7 @@ export function PublicStudioProfileClient({
         style={{ order: sectionPosition("hero") }}
         className={`overflow-hidden rounded-[var(--radius-lg)] border border-border bg-card ${motionClass}`}
       >
-        <div className="relative min-h-52 bg-[linear-gradient(135deg,#31162d,#d8b7a7)] sm:min-h-72">
+        <div className="relative min-h-52 bg-[linear-gradient(135deg,#3b1e35,#d9a7b0)] sm:min-h-72">
           {studio.bannerUrl ? (
             <Image
               src={studio.bannerUrl}
@@ -188,7 +188,7 @@ export function PublicStudioProfileClient({
         <div
           className={`relative p-6 pt-16 sm:p-12 sm:pt-20 ${centered ? "text-center" : ""}`}
         >
-          <div className="absolute -top-12 left-8 flex size-24 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-[var(--color-deep-plum)] text-3xl text-white sm:left-12">
+          <div className="absolute -top-12 left-8 flex size-24 items-center justify-center overflow-hidden rounded-full sidra-avatar border-4 border-card bg-[var(--color-deep-plum)] text-3xl text-white sm:left-12">
             {studio.logoUrl ? (
               <Image
                 src={studio.logoUrl}

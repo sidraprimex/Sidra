@@ -129,7 +129,7 @@ export default function SupportPage(): React.JSX.Element {
           {supportAreas.map((area, index) => (
             <article
               key={area.title}
-              className="group flex min-h-72 flex-col justify-between bg-charcoal-800 p-7 transition duration-slow hover:bg-charcoal-700 sm:p-9"
+              className="sidra-surface sidra-support-tile group flex min-h-72 flex-col justify-between p-7 transition duration-slow sm:p-9"
             >
               <div>
                 <span className="text-micro font-semibold tracking-[0.2em] text-gold-500">
