@@ -8,10 +8,10 @@ export function StudioCard({ studio }: { readonly studio: PublicStudio }): React
       <Link href={`/studio/${studio.slug}`} className="block">
         <div className="relative aspect-[16/9] overflow-hidden bg-background">
           {studio.bannerUrl ? <Image src={studio.bannerUrl} alt="" fill className="object-cover transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.03]" sizes="(max-width: 768px) 100vw, 33vw" /> : null}
-          {!studio.bannerUrl ? <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(216,183,167,.7),transparent_35%),linear-gradient(135deg,#31162d,#171217)]" /> : null}
+          {!studio.bannerUrl ? <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(217,167,176,.2),transparent_35%),linear-gradient(135deg,#3b1e35,#1c1c1c)]" /> : null}
         </div>
         <div className="relative p-5 pt-12">
-          <div className="absolute -top-8 left-5 flex size-16 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-[var(--color-deep-plum)] text-xl text-white">
+          <div className="absolute -top-8 left-5 flex size-16 items-center justify-center overflow-hidden rounded-full sidra-avatar border-4 border-card bg-[var(--color-deep-plum)] text-xl text-white">
             {studio.logoUrl ? <Image src={studio.logoUrl} alt={`${studio.name} logo`} fill className="object-cover" sizes="64px" /> : studio.name.slice(0, 1).toUpperCase()}
           </div>
           <div className="flex items-start justify-between gap-4">

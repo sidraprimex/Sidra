@@ -15,3 +15,29 @@ jobs:
       - run: npm run lint
       - run: npm run test
       - run: npm run build
+      - name: Browser public design smoke
+        if: github.ref == 'refs/heads/feature/public-design-system' || github.base_ref == 'main' && github.head_ref == 'feature/public-design-system'
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/sidra-browser" --no-save --package-lock=false playwright@1.51.1
+          export SIDRA_PLAYWRIGHT_MODULE="$RUNNER_TEMP/sidra-browser/node_modules/playwright"
+          if command -v google-chrome >/dev/null; then
+            export SIDRA_CHROME="$(command -v google-chrome)"
+          else
+            "$RUNNER_TEMP/sidra-browser/node_modules/.bin/playwright" install --with-deps chromium
+          fi
+          npm run start -- --hostname 127.0.0.1 --port 3100 > "$RUNNER_TEMP/sidra-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..60}; do
+            if curl -fsS http://127.0.0.1:3100/pricing >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/check-public-design.mjs
+      - name: Public design screenshots
+        if: always() && (github.ref == 'refs/heads/feature/public-design-system' || github.base_ref == 'main' && github.head_ref == 'feature/public-design-system')
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-design-screenshots
+          path: /tmp/sidra-public-design
+          if-no-files-found: ignore

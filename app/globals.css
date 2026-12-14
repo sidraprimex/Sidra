@@ -1,6 +1,7 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/cormorant-garamond";
 @import "../styles/tokens.css";
+@import "../styles/public-design.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

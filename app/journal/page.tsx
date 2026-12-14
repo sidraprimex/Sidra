@@ -76,7 +76,7 @@ export default function JournalPage(): React.JSX.Element {
   }, []);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-black-950 px-5 pb-24 pt-24 text-ivory-100 sm:px-8">
+    <main className="min-h-screen overflow-hidden sidra-page px-5 pb-24 pt-24 text-ivory-100 sm:px-8">
       <section className="relative mx-auto w-full max-w-7xl">
         <div
           aria-hidden="true"
@@ -155,7 +155,7 @@ export default function JournalPage(): React.JSX.Element {
               <Link
                 key={article.articleId || article.slug}
                 href={`/journal/${article.slug}`}
-                className={`group relative flex overflow-hidden rounded-lg border border-gold-500/20 bg-charcoal-800 shadow-card transition duration-slow ease-luxury hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-gold-glow ${
+                className={`sidra-media-card group relative flex overflow-hidden rounded-lg border border-gold-500/20 bg-charcoal-800 shadow-card transition duration-slow ease-luxury hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-gold-glow ${
                   index === 0
                     ? "min-h-[36rem] md:col-span-2 lg:col-span-2"
                     : "min-h-[28rem]"
@@ -167,7 +167,7 @@ export default function JournalPage(): React.JSX.Element {
                   style={{
                     backgroundImage: article.coverImageUrl
                       ? `linear-gradient(180deg, rgba(11,11,11,.08), rgba(11,11,11,.96)), url("${article.coverImageUrl}")`
-                      : "radial-gradient(circle at 70% 15%, rgba(200,169,106,.32), transparent 34%), linear-gradient(145deg, #24201a, #0b0b0b)",
+                      : "radial-gradient(circle at 70% 15%, rgba(217,167,176,.32), transparent 34%), linear-gradient(145deg, #24201a, #0b0b0b)",
                   }}
                 />
 

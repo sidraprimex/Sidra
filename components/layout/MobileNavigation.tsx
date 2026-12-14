@@ -93,7 +93,7 @@ export function MobileNavigation({
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(217,167,176,0.16),transparent_26%),radial-gradient(circle_at_left,rgba(217,167,176,0.12),transparent_24%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(217,167,176,0.06),transparent_26%)]"
           />
 
           <div className="relative mx-auto flex min-h-screen max-w-5xl flex-col">

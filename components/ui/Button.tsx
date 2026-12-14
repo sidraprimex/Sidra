@@ -36,6 +36,7 @@ export function Button({
       className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 font-body text-caption font-semibold transition duration-base ease-luxury disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${className}`}
       disabled={disabled || loading}
       aria-busy={loading}
+      data-sidra-button={variant}
       {...props}
     >
       {loading ? (

@@ -41,6 +41,14 @@
   --color-error: var(--color-deep-plum);
   --color-warning: var(--color-deep-plum);
   --color-info: var(--color-deep-plum);
+  /* Semantic public-page roles, derived only from the four approved colours. */
+  --sidra-page-bg: var(--color-porcelain);
+  --sidra-card-bg: color-mix(in srgb, var(--color-porcelain) 88%, var(--color-dusty-rose));
+  --sidra-card-border: color-mix(in srgb, var(--color-deep-plum) 20%, var(--color-porcelain));
+  --sidra-heading: var(--color-deep-plum);
+  --sidra-body-text: var(--color-deep-onyx);
+  --sidra-action-bg: var(--color-deep-plum);
+  --sidra-action-text: var(--color-porcelain);
   --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", serif;
   --font-body: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --text-hero: clamp(3rem, 9vw, 7rem);

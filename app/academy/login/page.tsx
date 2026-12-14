@@ -32,12 +32,12 @@ export default function AcademyLoginPage(): React.JSX.Element {
   }
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(217,167,176,.18),transparent_30%),linear-gradient(180deg,#fbf8f5,#f4ebe8)] px-5 py-14 text-[var(--color-deep-onyx)]">
+    <main className="min-h-screen sidra-page px-5 py-14 text-[var(--color-deep-onyx)]">
       <div className="mx-auto max-w-xl">
         <p className="text-xs font-semibold uppercase tracking-[.28em] text-[var(--color-dusty-rose)]">SIDRA ACADEMY PARTNER</p>
         <h1 className="mt-4 font-display text-6xl text-[var(--color-deep-plum)]">Welcome back.</h1>
 
-        <div className="mt-8 grid gap-4 rounded-[2rem] border border-black/10 bg-white/85 p-7 shadow-[0_24px_65px_rgba(59,30,53,.10)]">
+        <div className="mt-8 grid gap-4 sidra-surface rounded-[2rem] border p-7 shadow-[0_24px_65px_rgba(59,30,53,.10)]">
           <button type="button" disabled={busy} onClick={() => void signIn(loginWithGoogle)} className="rounded-full border border-black/10 bg-white px-5 py-3 font-semibold text-[var(--color-deep-plum)]">
             Continue with Google
           </button>
