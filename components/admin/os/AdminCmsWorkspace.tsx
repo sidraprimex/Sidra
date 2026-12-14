@@ -60,7 +60,10 @@ export function AdminCmsWorkspace({ actorUid, tab }: { readonly actorUid: string
       getAdminDocument("settings", "logistics"),
       getAdminDocument("settings", "sellerKyc"),
     ]).then(([themeDoc, paymentDoc, integrationDoc, cmsDoc, commerceDoc, logisticsDoc, kycDoc]) => {
-      if (themeDoc) setTheme((current) => ({ ...current, ...(toEditableRecord(themeDoc.data) as Partial<typeof current>) }));
+      if (themeDoc) {
+        const radius = Number(toEditableRecord(themeDoc.data).cardRadiusRem ?? defaultThemeSettings.cardRadiusRem);
+        setTheme({ ...defaultThemeSettings, cardRadiusRem: Number.isFinite(radius) ? Math.min(3, Math.max(0.6, radius)) : defaultThemeSettings.cardRadiusRem });
+      }
       if (paymentDoc) setPayments((current) => ({ ...current, ...(toEditableRecord(paymentDoc.data) as Partial<typeof current>) }));
       if (integrationDoc) setIntegrations((current) => ({ ...current, ...(toEditableRecord(integrationDoc.data) as Partial<typeof current>) }));
       if (cmsDoc) {
@@ -203,15 +206,15 @@ export function AdminCmsWorkspace({ actorUid, tab }: { readonly actorUid: string
     return <Card elevated>
       <p className="text-xs font-semibold uppercase tracking-[.2em] text-[var(--color-dusty-rose)]">Global appearance</p>
       <h2 className="mt-3 font-display text-5xl text-[var(--color-deep-plum)]">One palette, every Sidra page</h2>
-      <p className="mt-3 max-w-3xl text-sm leading-7 text-gray-700">These five design tokens control the platform family. Changes publish without code and are applied by the runtime theme provider.</p>
+      <p className="mt-3 max-w-3xl text-sm leading-7 text-gray-700">The approved four-colour Sidra palette is fixed across the platform. Card radius can still be adjusted and published.</p>
       <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {([
-          ["deepPlum", "Deep plum"], ["dustyRose", "Dusty rose"], ["porcelain", "Porcelain"], ["champagne", "Champagne"], ["deepOnyx", "Deep onyx"],
-        ] as const).map(([key, label]) => <label key={key} className="grid gap-2 rounded-2xl border border-black/10 bg-white/70 p-4 text-sm font-semibold">{label}<div className="flex gap-3"><input type="color" value={theme[key]} onChange={(event) => setTheme((current) => ({ ...current, [key]: event.target.value }))} className="h-12 w-16 rounded-xl border-0 bg-transparent" /><input value={theme[key]} onChange={(event) => setTheme((current) => ({ ...current, [key]: event.target.value }))} className="min-w-0 flex-1 rounded-xl border border-black/10 px-3" /></div></label>)}
+          ["deepPlum", "Deep plum"], ["dustyRose", "Dusty rose"], ["porcelain", "Porcelain"], ["deepOnyx", "Deep onyx"],
+        ] as const).map(([key, label]) => <label key={key} className="grid gap-2 rounded-2xl border border-black/10 bg-white/70 p-4 text-sm font-semibold">{label}<div className="flex gap-3"><span aria-hidden="true" className="h-12 w-16 rounded-xl border border-gold-500" style={{ backgroundColor: theme[key] }} /><input readOnly value={theme[key]} className="min-w-0 flex-1 rounded-xl border border-black/10 px-3" /></div></label>)}
         <label className="grid gap-2 rounded-2xl border border-black/10 bg-white/70 p-4 text-sm font-semibold">Card radius ({theme.cardRadiusRem.toFixed(1)}rem)<input type="range" min="0.6" max="3" step="0.1" value={theme.cardRadiusRem} onChange={(event) => setTheme((current) => ({ ...current, cardRadiusRem: Number(event.target.value) }))} /></label>
       </div>
       {message ? <p className="mt-5 rounded-2xl bg-white/70 p-4 text-sm">{message}</p> : null}
-      <Button className="mt-5" loading={busy} onClick={() => void saveTheme()}>Publish global theme</Button>
+      <Button className="mt-5" loading={busy} onClick={() => void saveTheme()}>Publish card radius</Button>
     </Card>;
   }
 

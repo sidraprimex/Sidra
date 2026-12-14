@@ -24,7 +24,7 @@ body {
   overflow-x: hidden;
   background:
     radial-gradient(circle at top right, rgba(217, 167, 176, 0.10), transparent 24%),
-    radial-gradient(circle at left 20%, rgba(213, 189, 159, 0.12), transparent 20%),
+    radial-gradient(circle at left 20%, rgba(217,167,176, 0.12), transparent 20%),
     linear-gradient(180deg, rgba(248, 244, 240, 1) 0%, rgba(248, 244, 240, 1) 100%);
   color: var(--color-deep-onyx);
   font-family: var(--font-body);
@@ -67,7 +67,7 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-champagne);
+  outline: 2px solid var(--color-dusty-rose);
   outline-offset: 3px;
 }
 

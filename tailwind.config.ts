@@ -11,7 +11,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        white: alpha("--color-porcelain-rgb"),
         black: {
+          DEFAULT: alpha("--color-deep-plum-rgb"),
           950: alpha("--color-black-950-rgb"),
           900: alpha("--color-black-900-rgb"),
         },
@@ -26,7 +28,14 @@ const config: Config = {
           100: alpha("--color-gold-100-rgb"),
         },
         gray: {
+          950: alpha("--color-deep-plum-rgb"),
+          900: alpha("--color-deep-plum-rgb"),
+          800: alpha("--color-deep-onyx-rgb"),
           700: alpha("--color-gray-700-rgb"),
+          600: alpha("--color-deep-onyx-rgb"),
+          400: alpha("--color-dusty-rose-rgb"),
+          200: alpha("--color-dusty-rose-rgb"),
+          50: alpha("--color-porcelain-rgb"),
           500: alpha("--color-gray-500-rgb"),
           300: alpha("--color-gray-300-rgb"),
           100: alpha("--color-gray-100-rgb"),
