@@ -35,3 +35,5 @@ desktop. Follow footer policy links, check readable focus states and ensure medi
 cards retain contrast. On home, confirm the original opening film, randomized
 hero and animated background still run. Test forms and navigation without making
 real payment transactions.
+
+The feature-branch Quality job runs `scripts/check-public-design.mjs` against the local production build at mobile and desktop sizes. It compares computed background, heading and card styles and uploads viewport screenshots. To repeat manually, install Playwright in an isolated location and set SIDRA_PLAYWRIGHT_MODULE (and SIDRA_CHROME if using system Chrome), start the built Next.js server on port 3100, and run the script.
