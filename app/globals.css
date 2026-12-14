@@ -22,10 +22,7 @@ body {
   margin: 0;
   min-width: 320px;
   overflow-x: hidden;
-  background:
-    radial-gradient(circle at top right, rgba(217, 167, 176, 0.10), transparent 24%),
-    radial-gradient(circle at left 20%, rgba(217,167,176, 0.12), transparent 20%),
-    linear-gradient(180deg, rgba(248, 244, 240, 1) 0%, rgba(248, 244, 240, 1) 100%);
+  background: var(--color-porcelain);
   color: var(--color-deep-onyx);
   font-family: var(--font-body);
   text-rendering: optimizeLegibility;
@@ -177,3 +174,12 @@ h6 {
   table { display: block; width: 100%; overflow-x: auto; }
   dialog, [role="dialog"] { max-width: 100vw; }
 }
+
+/* Quiet luxury: porcelain editorial spaces; image cards retain contrast. */
+.sidra-home-section > div > header,
+.sidra-home-section > div > header h2,
+.sidra-home-section > div > header h3 { color: var(--color-deep-plum); }
+.sidra-home-section > div > header p { color: var(--color-deep-onyx); }
+.sidra-home-section > div > header a { color: var(--color-deep-plum); border-color: rgba(59,30,53,.35); }
+.sidra-home-section > div > header a:hover { background: var(--color-deep-plum); color: var(--color-porcelain); }
+.sidra-home-section > div[aria-hidden="true"] { display: none; }

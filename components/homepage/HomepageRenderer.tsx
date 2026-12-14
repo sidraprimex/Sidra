@@ -1,5 +1,4 @@
 import { BlockRenderer } from "@/components/homepage/BlockRenderer";
-import { HomepageBackgroundSlideshow } from "@/components/homepage/HomepageBackgroundSlideshow";
 import type { HomepageExperienceData } from "@/services/homepageExperienceService";
 
 interface HomepageRendererProps {
@@ -33,7 +32,7 @@ export function HomepageRenderer({
         />
       ) : null}
 
-      <HomepageBackgroundSlideshow images={experience.document.backgroundImages}>
+      <div className="sidra-home-gallery bg-ivory-100">
         {remainingBlocks.map((block) => (
           <BlockRenderer
             key={block.id}
@@ -41,7 +40,7 @@ export function HomepageRenderer({
             experience={experience}
           />
         ))}
-      </HomepageBackgroundSlideshow>
+      </div>
     </>
   );
 }
