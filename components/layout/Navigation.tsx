@@ -147,8 +147,8 @@ export function Navigation(): React.JSX.Element {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition duration-slow ease-luxury ${
-        solid || pathname === "/"
-          ? "border-b border-[color:rgba(217,167,176,0.18)] bg-[var(--color-deep-plum)]"
+        solid
+          ? "border-b border-[color:rgba(217,167,176,0.18)] bg-[color:rgba(59,30,53,0.88)] backdrop-blur-xl"
           : "bg-[linear-gradient(180deg,rgba(59,30,53,0.92),rgba(59,30,53,0.42),transparent)]"
       }`}
     >

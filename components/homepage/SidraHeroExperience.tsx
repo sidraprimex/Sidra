@@ -111,23 +111,84 @@ export function SidraHeroExperience({
   ]);
 
   return (
-    <section className="bg-ivory-100 pt-20 text-[var(--color-deep-onyx)] sm:pt-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-7 px-5 pb-10 sm:px-8 md:grid-cols-[1fr_1.08fr] md:gap-12 lg:pb-16">
-        <div className="order-2 min-w-0 py-4 md:order-1 md:py-14">
-          <p className="text-xs font-semibold uppercase tracking-[.22em] text-[var(--color-deep-plum)]">{greeting}</p>
-          <div className="mt-4 h-px w-14 bg-[var(--color-dusty-rose)]" />
-          <h1 className="mt-5 max-w-[17ch] break-words font-display text-[clamp(3rem,7vw,6.4rem)] leading-[.98] tracking-[-.035em] text-[var(--color-deep-plum)]">{headline}</h1>
-          <p className="mt-6 max-w-xl text-base leading-8 sm:text-lg">{subhead}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={safeHref(primaryCtaHref, "/studios")} className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[var(--color-deep-plum)] px-6 py-3 text-sm font-semibold text-[var(--color-porcelain)]">{primaryCtaLabel}<span className="ml-3" aria-hidden="true">→</span></Link>
-            <Link href={safeHref(secondaryCtaHref, "/collections")} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[var(--color-deep-plum)] px-6 py-3 text-sm font-semibold text-[var(--color-deep-plum)]">{secondaryCtaLabel}</Link>
+    <section className="relative min-h-[100svh] w-full overflow-hidden bg-[var(--color-deep-plum)] text-[var(--color-porcelain)] md:min-h-[78svh] lg:min-h-[82svh]">
+      <motion.div
+        key={selectedImage}
+        initial={{ opacity: 0, scale: 1.08 }}
+        animate={{
+          opacity: ready ? 1 : 0.75,
+          scale: 1,
+          x: ready ? 0 : "1%",
+        }}
+        transition={{
+          opacity: { duration: 1.1, ease: "easeOut" },
+          scale: { duration: 8, ease: "easeOut" },
+          x: { duration: 8, ease: "easeOut" },
+        }}
+        className="absolute inset-0"
+      >
+        {videoUrl ? (
+          <video
+            src={videoUrl}
+            poster={selectedImage}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="h-full w-full object-cover object-center"
+          />
+        ) : (
+          <Image
+            src={selectedImage}
+            alt="Luxury handcrafted resin artwork"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        )}
+      </motion.div>
+
+      <div className="absolute inset-0 sidra-hero-scrim" />
+      <div className="absolute inset-0 sidra-cinematic-accent" />
+
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl items-end px-4 pb-12 pt-24 sm:px-8 sm:pb-20 md:min-h-[78svh] lg:min-h-[82svh] lg:px-12 lg:pb-20">
+        <div className="w-full min-w-0 max-w-4xl">
+          <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[var(--color-dusty-rose)] sm:text-xs">
+            {greeting}
+          </p>
+
+          <h1 className="mt-5 max-w-[17ch] break-words font-display text-[clamp(2.8rem,11vw,7.4rem)] leading-[0.86] tracking-[-0.035em]">
+            {headline}
+          </h1>
+
+          <p className="mt-6 max-w-2xl text-sm leading-7 text-[color:rgba(248,244,240,0.78)] sm:text-lg sm:leading-8">
+            {subhead}
+          </p>
+
+          <div className="mt-8 grid w-full max-w-xl gap-3 sm:flex sm:flex-wrap">
+            <Link
+              href={safeHref(primaryCtaHref, "/studios")}
+              className="inline-flex min-h-13 w-full items-center justify-center rounded-[1rem] bg-[var(--color-porcelain)] px-6 py-3 text-sm font-semibold text-[var(--color-deep-plum)] transition hover:bg-[var(--color-dusty-rose)] sm:w-auto"
+            >
+              {primaryCtaLabel}
+              <span className="ml-4" aria-hidden="true">→</span>
+            </Link>
+
+            <Link
+              href={safeHref(
+                secondaryCtaHref,
+                "/collections",
+              )}
+              className="inline-flex min-h-13 w-full items-center justify-center rounded-[1rem] border border-[color:rgba(217,167,176,0.5)] bg-[color:rgba(59,30,53,0.52)] px-6 py-3 text-sm font-semibold text-[var(--color-porcelain)] backdrop-blur-xl transition hover:bg-[var(--color-deep-plum)] sm:w-auto"
+            >
+              {secondaryCtaLabel}
+            </Link>
           </div>
-          <p className="mt-7 text-xs uppercase tracking-[.15em] text-[var(--color-deep-plum)]">Independent artists · Handcrafted collections</p>
-        </div>
-        <div className="relative order-1 aspect-[4/3] overflow-hidden rounded-lg border border-[rgba(59,30,53,.15)] bg-ivory-100 md:order-2 md:aspect-[4/5] lg:aspect-[5/6]">
-          <motion.div key={selectedImage} initial={{opacity:0.7,scale:1.03}} animate={{opacity:ready?1:0.85,scale:1}} transition={{duration:0.9}} className="absolute inset-0">
-            {videoUrl ? <video src={videoUrl} poster={selectedImage} autoPlay muted loop playsInline className="h-full w-full object-cover object-center"/> : <Image src={selectedImage} alt="Luxury handcrafted resin artwork" fill priority sizes="(max-width: 767px) 100vw, 50vw" className="object-cover object-center"/>}
-          </motion.div>
+
+          <p className="mt-7 text-[0.6rem] uppercase tracking-[0.22em] text-white/48">
+            A different Sidra artwork appears on every visit
+          </p>
         </div>
       </div>
     </section>
