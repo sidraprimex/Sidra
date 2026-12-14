@@ -74,7 +74,7 @@ export async function submitSellerSubscriptionRequest(params: {
     sellerUid: params.sellerUid,
     plan: params.plan,
     monthlyFeePaise: definition.monthlyFeePaise,
-    maximumCommissionBasisPoints: definition.maximumCommissionBasisPoints,
+    maximumCommissionBasisPoints: definition.commissionBasisPoints,
     paymentReference: reference.slice(0, 180),
     status: "pending",
     adminNote: null,

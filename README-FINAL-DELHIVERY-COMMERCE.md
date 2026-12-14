@@ -20,7 +20,7 @@ Optional endpoint overrides are documented in `.env.example`.
 ## Founder setup after deployment
 
 1. Open Admin OS → Business controls.
-2. Confirm seller plans, launch prices and profit commission:
+2. Confirm seller plans, launch prices and product-price commission:
    Free 12%, Starter up to 10%, Growth 4%, Luxury Elite 1%, or custom.
 3. Confirm the ₹2,000 onboarding fee and installment amounts. Their total
    must equal the onboarding fee.
@@ -50,9 +50,7 @@ Optional endpoint overrides are documented in `.env.example`.
 7. Seller downloads/prints the label and attaches it before pickup.
 8. Buyer and seller see verified Delhivery scans in the same animated
    milestone tracker. No fake GPS location is shown.
-9. Delivered profit is calculated as sale after discount, less verified making
-   cost and courier cost. The order's plan commission is charged only on that
-   profit.
+9. For new orders, commission is charged on the merchandise selling subtotal after seller discounts, excluding separately charged delivery. Making costs do not reduce the commission base. Delivery settlement uses the recorded commission and deducts already allocated advances. Historical orders keep their recorded terms.
 
 ## Safety and recovery
 

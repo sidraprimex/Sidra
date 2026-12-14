@@ -1,9 +1,11 @@
+import { snapshotStudioCommission } from "./productPriceCommission";
 import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import { HttpsError } from "firebase-functions/v2/https";
 
 export interface VerifiedCheckoutItem {
   productId: string; productSlug: string; productName: string; imageUrl: string | null;
   studioId: string; studioName: string; sellerUid: string | null;
+  subscriptionPlan: string; commissionRateBasisPoints: number; makingCostPaise: number;
   variantId: string | null; variantLabel: string | null;
   unitPricePaise: number; quantity: number;
 }
@@ -33,10 +35,11 @@ export async function resolveSecureCheckout(customerId: string, raw: unknown): P
     throw new HttpsError("invalid-argument", "Address and cart products are required.");
   }
   const db = getFirestore();
-  const [addressBook, user, logistics] = await Promise.all([
+  const [addressBook, user, logistics, sellerCommerce] = await Promise.all([
     db.collection("addressBooks").doc(customerId).get(),
     db.collection("users").doc(customerId).get(),
     db.collection("settings").doc("logistics").get(),
+    db.collection("settings").doc("sellerCommerce").get(),
   ]);
   const addresses = addressBook.data()?.addresses;
   const address = Array.isArray(addresses) ? addresses.find((value) => value && typeof value === "object" && text((value as Record<string, unknown>).id) === addressId) : null;
@@ -48,7 +51,7 @@ export async function resolveSecureCheckout(customerId: string, raw: unknown): P
     const productId = text(value.productId);
     const quantity = Number(value.quantity);
     if (!productId || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) throw new HttpsError("invalid-argument", "Product quantity must be between 1 and 20.");
-    const productSnapshot = await db.collection("products").doc(productId).get();
+    const [productSnapshot, costingSnapshot] = await Promise.all([db.collection("products").doc(productId).get(), db.collection("productCostings").doc(productId).get()]);
     const product = productSnapshot.data() ?? {};
     const price = Number(product.salePricePaise ?? product.pricePaise ?? 0);
     if (!productSnapshot.exists || product.status !== "published" || !Number.isSafeInteger(price) || price <= 0) throw new HttpsError("failed-precondition", "A product is no longer available.");
@@ -60,6 +63,8 @@ export async function resolveSecureCheckout(customerId: string, raw: unknown): P
       productId, productSlug: text(product.slug), productName: text(product.name) || "Sidra product",
       imageUrl: text(product.heroImageUrl) || null, studioId,
       studioName: text(studio.name) || text(value.studioName) || "Sidra Studio",
+      ...snapshotStudioCommission(studio, sellerCommerce.data()?.plans),
+      makingCostPaise: Math.max(0, Number(costingSnapshot.data()?.makingCostPaise ?? 0)),
       sellerUid: text(studio.ownerUid) || null, variantId: text(value.variantId) || null,
       variantLabel: text(value.variantLabel) || null, unitPricePaise: price, quantity,
     });

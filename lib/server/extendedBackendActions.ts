@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { calculateProductPriceCommission } from "@/firebase/functions/src/productPriceCommission";
 import { ImageAnnotatorClient } from "@google-cloud/vision";
 import { FieldValue } from "firebase-admin/firestore";
 import { resolveServerCheckout } from "@/lib/server/commerceCheckout";
@@ -208,19 +209,9 @@ async function createManualOrders(
         (sum, item) => sum + item.makingCostPaise * item.quantity,
         0,
       );
-      const profitPaise = Math.max(
-        0,
-        subtotalPaise - discountPaise - sellerCostPaise,
-      );
-      const commissionRateBasisPoints =
-        items[0]?.commissionRateBasisPoints ?? 1200;
-      const commissionPaise = Math.round(
-        (profitPaise * commissionRateBasisPoints) / 10_000,
-      );
-      const sellerEarningPaise = Math.max(
-        0,
-        sellerCostPaise + profitPaise - commissionPaise,
-      );
+      const finance = calculateProductPriceCommission({ subtotalPaise, discountPaise, sellerCostPaise,
+        commissionRateBasisPoints: items[0]?.commissionRateBasisPoints ?? 1200,
+      });
       const orderNumber = `SDR-${Date.now().toString(36).toUpperCase()}-${String(index + 1).padStart(2, "0")}`;
       transaction.create(orderRef, {
         orderId: orderRef.id,
@@ -250,10 +241,8 @@ async function createManualOrders(
         discountPaise,
         totalPaise: subtotalPaise + shippingPaise - discountPaise,
         sellerCostPaise,
-        profitPaise,
-        commissionRateBasisPoints,
-        commissionPaise,
-        sellerEarningPaise,
+        ...finance,
+        subscriptionPlan: items[0]?.subscriptionPlan ?? "free",
         shippingAddress: checkout.shippingAddress,
         paymentGateway: "manualUpi",
         paymentReference: payment.paymentReference,
