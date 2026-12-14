@@ -57,7 +57,7 @@
 .sidra-public-content :is([data-sidra-button="outline"],[data-sidra-button="inverseOutline"],[data-sidra-button="ghost"]):hover { background: var(--sidra-card-bg); }
 .sidra-public-content [data-sidra-button="danger"] { color: var(--sidra-action-text); }
 .sidra-public-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),select,textarea):not(:where(.sidra-media-card,.sidra-media-card *)) {
-  background: var(--sidra-page-bg);
+  background: var(--sidra-card-bg);
   color: var(--sidra-body-text);
   border-color: var(--sidra-card-border);
   border-radius: var(--radius-sm);

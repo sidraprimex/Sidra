@@ -16,7 +16,7 @@ jobs:
       - run: npm run test
       - run: npm run build
       - name: Browser public design smoke
-        if: github.ref == 'refs/heads/feature/public-design-system' || github.base_ref == 'main' && github.head_ref == 'feature/public-design-system'
+        if: github.ref == 'refs/heads/feature/public-design-system' || github.ref == 'refs/heads/feature/sidra-luxury-finishing' || github.base_ref == 'main' && (github.head_ref == 'feature/public-design-system' || github.head_ref == 'feature/sidra-luxury-finishing')
         shell: bash
         run: |
           npm install --prefix "$RUNNER_TEMP/sidra-browser" --no-save --package-lock=false playwright@1.51.1
@@ -35,7 +35,7 @@ jobs:
           done
           node scripts/check-public-design.mjs
       - name: Public design screenshots
-        if: always() && (github.ref == 'refs/heads/feature/public-design-system' || github.base_ref == 'main' && github.head_ref == 'feature/public-design-system')
+        if: always() && (github.ref == 'refs/heads/feature/public-design-system' || github.ref == 'refs/heads/feature/sidra-luxury-finishing' || github.base_ref == 'main' && (github.head_ref == 'feature/public-design-system' || github.head_ref == 'feature/sidra-luxury-finishing'))
         uses: actions/upload-artifact@v4
         with:
           name: public-design-screenshots

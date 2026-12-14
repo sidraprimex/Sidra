@@ -15,11 +15,19 @@ const browser = await chromium.launch({
   ...(process.env.SIDRA_CHROME ? { executablePath: process.env.SIDRA_CHROME } : {}),
   args: ["--no-sandbox"],
 });
+function luminance(rgb) {
+  const linear = rgb.map(v => { const x = v / 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; });
+  return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2];
+}
+function contrast(a, b) {
+  const values = [luminance(a), luminance(b)].sort((x,y) => y-x);
+  return (values[0] + .05) / (values[1] + .05);
+}
 const routes = ["/pricing", "/about", "/academy-partnership", "/privacy", "/terms", "/support", "/collections", "/custom-orders", "/studios", "/journal"];
 try {
   for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
     const page = await browser.newPage({ viewport, reducedMotion: "reduce" });
-    let cardColor;
+    let cardColor, pageColor;
     for (const route of routes) {
       const response = await page.goto(base + route, { waitUntil: "domcontentloaded", timeout: 45000 });
       assert.ok(response && response.ok(), route + " HTTP response");
@@ -31,15 +39,29 @@ try {
         const main = root.querySelector("main");
         const heading = root.querySelector("h1");
         const card = root.querySelector(".sidra-surface");
+        const ctx = document.createElement("canvas").getContext("2d");
+        const sample = (color) => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = color;
+          ctx.fillRect(0, 0, 1, 1);
+          return Array.from(ctx.getImageData(0, 0, 1, 1).data).slice(0, 3);
+        };
         return {
           background: getComputedStyle(main).backgroundColor,
+          backgroundRgb: sample(getComputedStyle(main).backgroundColor),
+          bodyRgb: sample(getComputedStyle(main).color),
+          headingRgb: sample(getComputedStyle(heading).color),
           heading: getComputedStyle(heading).color,
           font: getComputedStyle(heading).fontFamily,
           card: card ? getComputedStyle(card).backgroundColor : null,
           hasHomeFilm: Boolean(root.querySelector('video[src*="sidra-opening.mp4"]')),
         };
       });
-      assert.equal(actual.background, "rgb(248, 244, 240)", route + " shared canvas");
+      pageColor ??= actual.background;
+      assert.equal(actual.background, pageColor, route + " shared canvas");
+      assert.ok(actual.backgroundRgb.every((channel, i) => Math.abs(channel - [225,218,218][i]) <= 2), route + " warmer non-white canvas");
+      assert.ok(contrast(actual.bodyRgb, actual.backgroundRgb) >= 4.5, route + " readable body text");
+      assert.ok(contrast(actual.headingRgb, actual.backgroundRgb) >= 4.5, route + " readable headings");
       assert.equal(actual.heading, "rgb(59, 30, 53)", route + " heading colour");
       assert.match(actual.font, /Cormorant Garamond/i, route + " display typography");
       assert.equal(actual.hasHomeFilm, false, route + " should not play home entrance film");
@@ -53,6 +75,30 @@ try {
     }
     await page.goto(base + "/", { waitUntil: "domcontentloaded", timeout: 45000 });
     assert.equal(await page.locator(".sidra-public-content").count(), 0, "home is exempt from public page styling");
+    const skip = page.getByRole("button", { name: "Skip", exact: true });
+    if (await skip.isVisible()) await skip.click();
+    const founder = page.locator("main #founder");
+    const footer = page.locator("footer.sidra-footer");
+    await founder.waitFor({ state: "visible" });
+    assert.equal(await founder.locator("h2").innerText(), "Syed Afshar Khadri");
+    assert.equal(await footer.getByText("Syed Afshar Khadri", { exact: true }).count(), 0, "founder separate from footer");
+    for (const section of [founder, footer]) {
+      assert.equal(await section.locator('a[href="mailto:sidraprimex@gmail.com"]').count(), 1, "email action");
+      assert.equal(await section.locator('a[href="https://wa.me/919019254743"]').count(), 1, "WhatsApp action");
+      const contact = section.locator(".sidra-contact-link").first();
+      assert.ok((await contact.boundingBox()).height >= 44, "contact touch target");
+    }
+    for (const href of ["/privacy", "/terms", "/no-refund-policy", "/shipping-policy", "/cancellation-policy", "/damage-claims-policy", "/seller-agreement", "/payout-recovery-policy"]) {
+      assert.ok(await footer.locator('a.sidra-footer-pill[href="' + href + '"]').count(), href + " retained");
+    }
+    const founderStyle = await founder.locator("h2").evaluate(el => getComputedStyle(el).color);
+    assert.equal(founderStyle, "rgb(248, 244, 240)", "founder heading readable on plum");
+    await founder.screenshot({ path: path.join(output, "founder-" + viewport.width + ".png") });
+    await footer.screenshot({ path: path.join(output, "footer-" + viewport.width + ".png") });
+    console.log("PASS", viewport.width, "founder, contact actions and policy links");
+    await page.goto(base + "/about#founder", { waitUntil: "domcontentloaded", timeout: 45000 });
+    assert.equal(await page.locator("#founder").count(), 1);
+    assert.equal(await page.locator("#founder h2").evaluate(el => getComputedStyle(el).color), "rgb(248, 244, 240)", "about founder contrast");
     await page.close();
   }
 } finally {
