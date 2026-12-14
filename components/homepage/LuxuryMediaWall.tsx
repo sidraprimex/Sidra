@@ -121,7 +121,7 @@ export function LuxuryMediaWall({ images = [] }: { readonly images?: readonly st
 
   return (
     <>
-      <section className="relative w-full min-w-0 overflow-hidden bg-ivory-100 px-4 py-16 text-[var(--color-deep-onyx)] backdrop-blur-[2px] sm:px-8 lg:py-24">
+      <section className="relative w-full min-w-0 overflow-hidden bg-[color:rgba(248,244,240,0.58)] px-4 py-16 text-[var(--color-deep-onyx)] backdrop-blur-[2px] sm:px-8 lg:py-24">
         <div className="mx-auto w-full max-w-7xl">
           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[var(--color-deep-plum)]">
             Crafted in resin
@@ -136,7 +136,7 @@ export function LuxuryMediaWall({ images = [] }: { readonly images?: readonly st
             Open any piece to explore the complete collection.
           </p>
 
-          <div className="relative mt-10 overflow-hidden rounded-[1.8rem] border border-[color:rgba(59,30,53,0.16)] bg-ivory-100 p-3 shadow-[0_28px_90px_rgba(59,30,53,0.2)] sm:p-5">
+          <div className="relative mt-10 overflow-hidden rounded-[1.8rem] border border-[color:rgba(217,167,176,0.42)] bg-[linear-gradient(145deg,rgba(59,30,53,0.98),rgba(59,30,53,0.98))] p-3 shadow-[0_28px_90px_rgba(59,30,53,0.2)] sm:p-5">
             <div className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
               {previewImages.map(
                 (src, index) => (

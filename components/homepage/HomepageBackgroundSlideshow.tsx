@@ -87,7 +87,7 @@ export function HomepageBackgroundSlideshow({
               y: 0,
             }}
             animate={{
-              opacity: 0.52,
+              opacity: 0.74,
               ...(reducedMotion
                 ? { scale: 1, x: 0, y: 0 }
                 : target),
@@ -126,8 +126,8 @@ export function HomepageBackgroundSlideshow({
           </motion.div>
         </AnimatePresence>
 
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(59,30,53,0.34),rgba(59,30,53,0.22)_20%,rgba(59,30,53,0.16)_52%,rgba(59,30,53,0.24)_78%,rgba(59,30,53,0.38))]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_14%_16%,rgba(217,167,176,0.2),transparent_27%),radial-gradient(circle_at_86%_62%,rgba(217,167,176,0.22),transparent_31%)]" />
+        <div className="absolute inset-0 sidra-background-scrim" />
+        <div className="absolute inset-0 sidra-cinematic-accent" />
       </div>
 
       <div className="relative z-10 min-w-0">
