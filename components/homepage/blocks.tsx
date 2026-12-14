@@ -200,7 +200,7 @@ export function FeaturedStudiosBlock({
     .slice(0, limit);
 
   return (
-    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 bg-[color:rgba(59,30,53,0.32)] px-5 py-20 text-ivory-100 backdrop-blur-[2px] sm:px-8 lg:py-28">
+    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 sidra-home-section bg-ivory-100 px-5 py-20 text-ivory-100 sm:px-8 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 top-0 h-[32rem] w-[32rem] rounded-full bg-gold-500/5 blur-3xl"
@@ -276,7 +276,7 @@ export function FeaturedStudiosBlock({
                   style={{
                     backgroundImage: studio.bannerUrl
                       ? safeBackgroundImage(studio.bannerUrl)
-                      : "radial-gradient(circle at 70% 12%, rgba(217,167,176,.34), transparent 34%), linear-gradient(145deg, #3b1e35, #3b1e35)",
+                      : "radial-gradient(circle at 70% 12%, rgba(248,244,240,.08), transparent 34%), linear-gradient(145deg, #3b1e35, #3b1e35)",
                   }}
                 />
 
@@ -382,7 +382,7 @@ export function FeaturedCollectionsBlock({
     .slice(0, limit);
 
   return (
-    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 bg-[color:rgba(59,30,53,0.36)] px-5 py-20 text-ivory-100 backdrop-blur-[2px] sm:px-8 lg:py-28">
+    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 sidra-home-section bg-ivory-100 px-5 py-20 text-ivory-100 sm:px-8 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full bg-gold-500/10 blur-3xl"
@@ -462,7 +462,7 @@ export function FeaturedCollectionsBlock({
                         ? safeBackgroundImage(
                             collection.imageUrl,
                           )
-                        : "radial-gradient(circle at 74% 14%, rgba(217,167,176,.34), transparent 34%), linear-gradient(145deg, #3b1e35, #3b1e35)",
+                        : "radial-gradient(circle at 74% 14%, rgba(248,244,240,.08), transparent 34%), linear-gradient(145deg, #3b1e35, #3b1e35)",
                     }}
                   />
 
@@ -543,7 +543,7 @@ export function SignatureCategoriesBlock({
     .slice(0, limit);
 
   return (
-    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 bg-[color:rgba(59,30,53,0.32)] px-5 py-20 text-ivory-100 backdrop-blur-[2px] sm:px-8 lg:py-28">
+    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 sidra-home-section bg-ivory-100 px-5 py-20 text-ivory-100 sm:px-8 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 bottom-0 h-[34rem] w-[34rem] rounded-full bg-gold-500/5 blur-3xl"
@@ -617,7 +617,7 @@ export function SignatureCategoriesBlock({
                         ? safeBackgroundImage(
                             category.imageUrl,
                           )
-                        : "radial-gradient(circle at 72% 14%, rgba(217,167,176,.34), transparent 34%), linear-gradient(145deg, #3b1e35, #3b1e35)",
+                        : "radial-gradient(circle at 72% 14%, rgba(248,244,240,.08), transparent 34%), linear-gradient(145deg, #3b1e35, #3b1e35)",
                     }}
                   />
 
@@ -703,7 +703,7 @@ export function BestSellersBlock({
     .slice(0, limit);
 
   return (
-    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 bg-[color:rgba(59,30,53,0.36)] px-5 py-20 text-ivory-100 backdrop-blur-[2px] sm:px-8 lg:py-28">
+    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 sidra-home-section bg-ivory-100 px-5 py-20 text-ivory-100 sm:px-8 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 bottom-0 h-[34rem] w-[34rem] rounded-full bg-gold-500/10 blur-3xl"
@@ -788,7 +788,7 @@ export function BestSellersBlock({
                         ? safeBackgroundImage(
                             product.heroImageUrl,
                           )
-                        : "radial-gradient(circle at 72% 14%, rgba(217,167,176,.34), transparent 34%), linear-gradient(145deg, #3b1e35, #3b1e35)",
+                        : "radial-gradient(circle at 72% 14%, rgba(248,244,240,.08), transparent 34%), linear-gradient(145deg, #3b1e35, #3b1e35)",
                     }}
                   />
 
@@ -886,7 +886,7 @@ export function NewArrivalsBlock({
     .slice(0, limit);
 
   return (
-    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 bg-[color:rgba(59,30,53,0.32)] px-5 py-20 text-ivory-100 backdrop-blur-[2px] sm:px-8 lg:py-28">
+    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 sidra-home-section bg-ivory-100 px-5 py-20 text-ivory-100 sm:px-8 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 -top-20 h-[34rem] w-[34rem] rounded-full bg-gold-500/5 blur-3xl"
@@ -973,7 +973,7 @@ export function NewArrivalsBlock({
                         ? safeBackgroundImage(
                             product.heroImageUrl,
                           )
-                        : "radial-gradient(circle at 70% 12%, rgba(217,167,176,.34), transparent 34%), linear-gradient(145deg, #3b1e35, #3b1e35)",
+                        : "radial-gradient(circle at 70% 12%, rgba(248,244,240,.08), transparent 34%), linear-gradient(145deg, #3b1e35, #3b1e35)",
                     }}
                   />
 
@@ -1068,13 +1068,13 @@ export function CustomOrderBannerBlock({
     : "/custom-orders";
 
   return (
-    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 bg-[color:rgba(59,30,53,0.36)] px-5 py-20 text-ivory-100 backdrop-blur-[2px] sm:px-8 lg:py-28">
+    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 sidra-home-section bg-ivory-100 px-5 py-20 text-ivory-100 sm:px-8 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 18% 28%, rgba(217,167,176,.18), transparent 26%), radial-gradient(circle at 82% 74%, rgba(59,30,53,.18), transparent 30%), linear-gradient(135deg, #3b1e35 0%, #3b1e35 48%, #3b1e35 100%)",
+            "radial-gradient(circle at 18% 28%, rgba(248,244,240,.08), transparent 26%), radial-gradient(circle at 82% 74%, rgba(59,30,53,.18), transparent 30%), linear-gradient(135deg, #3b1e35 0%, #3b1e35 48%, #3b1e35 100%)",
         }}
       />
 
@@ -1137,7 +1137,7 @@ export function CustomOrderBannerBlock({
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse at 50% 40%, rgba(217,167,176,.36), transparent 18%), radial-gradient(circle at 48% 48%, rgba(217,167,176,.24), transparent 34%), linear-gradient(145deg, #3b1e35 0%, #3b1e35 58%, #3b1e35 100%)",
+                "radial-gradient(ellipse at 50% 40%, rgba(248,244,240,.08), transparent 18%), radial-gradient(circle at 48% 48%, rgba(248,244,240,.08), transparent 34%), linear-gradient(145deg, #3b1e35 0%, #3b1e35 58%, #3b1e35 100%)",
             }}
           />
 
@@ -1213,13 +1213,13 @@ export function WhySidraBlock({
   ] as const;
 
   return (
-    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 bg-[color:rgba(59,30,53,0.32)] px-5 py-20 text-ivory-100 backdrop-blur-[2px] sm:px-8 lg:py-28">
+    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 sidra-home-section bg-ivory-100 px-5 py-20 text-ivory-100 sm:px-8 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 16% 16%, rgba(217,167,176,.12), transparent 26%), radial-gradient(circle at 88% 82%, rgba(59,30,53,.12), transparent 28%)",
+            "radial-gradient(circle at 16% 16%, rgba(248,244,240,.08), transparent 26%), radial-gradient(circle at 88% 82%, rgba(59,30,53,.12), transparent 28%)",
         }}
       />
 
@@ -1340,7 +1340,7 @@ export function ArtistStoriesBlock({
     .slice(0, limit);
 
   return (
-    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 bg-[color:rgba(59,30,53,0.36)] px-5 py-20 text-ivory-100 backdrop-blur-[2px] sm:px-8 lg:py-28">
+    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 sidra-home-section bg-ivory-100 px-5 py-20 text-ivory-100 sm:px-8 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 top-20 h-[34rem] w-[34rem] rounded-full bg-gold-500/10 blur-3xl"
@@ -1426,7 +1426,7 @@ export function ArtistStoriesBlock({
                     style={{
                       backgroundImage: studio.bannerUrl
                         ? safeBackgroundImage(studio.bannerUrl)
-                        : "radial-gradient(circle at 70% 16%, rgba(217,167,176,.30), transparent 32%), linear-gradient(145deg, #3b1e35, #3b1e35)",
+                        : "radial-gradient(circle at 70% 16%, rgba(248,244,240,.08), transparent 32%), linear-gradient(145deg, #3b1e35, #3b1e35)",
                     }}
                   />
 
@@ -1540,7 +1540,7 @@ export function JournalBlock({
     .slice(0, limit);
 
   return (
-    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 bg-[color:rgba(59,30,53,0.32)] px-5 py-20 text-ivory-100 backdrop-blur-[2px] sm:px-8 lg:py-28">
+    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 sidra-home-section bg-ivory-100 px-5 py-20 text-ivory-100 sm:px-8 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 -top-20 h-[34rem] w-[34rem] rounded-full bg-gold-500/10 blur-3xl"
@@ -1620,7 +1620,7 @@ export function JournalBlock({
                         ? safeBackgroundImage(
                             article.coverImageUrl,
                           )
-                        : "radial-gradient(circle at 72% 14%, rgba(217,167,176,.32), transparent 34%), linear-gradient(145deg, #3b1e35, #3b1e35)",
+                        : "radial-gradient(circle at 72% 14%, rgba(248,244,240,.08), transparent 34%), linear-gradient(145deg, #3b1e35, #3b1e35)",
                     }}
                   />
 
@@ -1678,13 +1678,13 @@ export function NewsletterBlock({
   readonly block: HomepageBlock;
 }): React.JSX.Element {
   return (
-    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 bg-[color:rgba(59,30,53,0.36)] px-5 py-20 text-ivory-100 backdrop-blur-[2px] sm:px-8 lg:py-28">
+    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 sidra-home-section bg-ivory-100 px-5 py-20 text-ivory-100 sm:px-8 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 18% 20%, rgba(217,167,176,.18), transparent 28%), radial-gradient(circle at 84% 78%, rgba(59,30,53,.15), transparent 30%), linear-gradient(135deg, #3b1e35, #3b1e35 52%, #3b1e35)",
+            "radial-gradient(circle at 18% 20%, rgba(248,244,240,.08), transparent 28%), radial-gradient(circle at 84% 78%, rgba(59,30,53,.15), transparent 30%), linear-gradient(135deg, #3b1e35, #3b1e35 52%, #3b1e35)",
         }}
       />
 
@@ -1720,7 +1720,7 @@ export function NewsletterBlock({
               className="absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(ellipse at 48% 40%, rgba(217,167,176,.34), transparent 17%), radial-gradient(circle at 50% 48%, rgba(217,167,176,.20), transparent 34%), linear-gradient(145deg, #3b1e35, #3b1e35 70%)",
+                  "radial-gradient(ellipse at 48% 40%, rgba(248,244,240,.08), transparent 17%), radial-gradient(circle at 50% 48%, rgba(248,244,240,.08), transparent 34%), linear-gradient(145deg, #3b1e35, #3b1e35 70%)",
               }}
             />
 
@@ -1794,7 +1794,7 @@ export function TestimonialsBlock({
   }
 
   return (
-    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 bg-[color:rgba(59,30,53,0.36)] px-5 py-20 text-ivory-100 backdrop-blur-[2px] sm:px-8 lg:py-28">
+    <section className="relative w-full min-w-0 max-w-full overflow-hidden border-t border-gold-500/15 sidra-home-section bg-ivory-100 px-5 py-20 text-ivory-100 sm:px-8 lg:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 top-10 h-[34rem] w-[34rem] rounded-full bg-gold-500/10 blur-3xl"
