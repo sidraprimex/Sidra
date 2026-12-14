@@ -94,7 +94,7 @@ export default function AboutPage(): React.JSX.Element {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+      <section id="founder" className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-16 sm:px-8">
         <div className="rounded-lg border border-gold-500/20 bg-charcoal-800/70 p-7 sm:p-10">
           <h2 className="font-display text-4xl text-gold-100">Our founder &amp; business</h2>
           <div className="mt-5"><BrandIdentity /></div>

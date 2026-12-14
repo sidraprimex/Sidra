@@ -5,6 +5,7 @@ export const foundationContent: FoundationContent = {
     { id: "studios", label: "Studios", href: "/studios", enabled: true },
     { id: "collections", label: "Collections", href: "/collections", enabled: true },
     { id: "custom", label: "Custom Orders", href: "/custom-orders", enabled: true },
+    { id: "pricing", label: "Pricing", href: "/pricing", enabled: true },
     { id: "about", label: "About", href: "/about", enabled: true },
     { id: "support", label: "Support", href: "/support", enabled: true }
   ],

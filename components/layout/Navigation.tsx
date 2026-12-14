@@ -118,8 +118,10 @@ export function Navigation(): React.JSX.Element {
   }, []);
 
   const enabledItems = navigationItems.filter(
-    (item) => item.enabled,
+    (item) => item.enabled && item.id !== "pricing" && !["/pricing", "/#seller-pricing", "#seller-pricing"].includes(item.href),
   );
+  // Keep public seller pricing discoverable even when an older CMS navigation is loaded.
+  enabledItems.push({ id: "pricing", label: "Pricing", href: "/pricing", enabled: true });
 
 
   const showBackButton = pathname !== "/";
