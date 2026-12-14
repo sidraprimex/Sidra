@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { BrandIdentity } from "@/components/layout/BrandIdentity";
+
+export const metadata = { title: "About Sidra Jewels", description: "Meet Sidra Jewels, founded by Syed Afshar Khadri and part of Khadri Group of Industries." };
 
 const principles = [
   {
@@ -88,6 +91,13 @@ export default function AboutPage(): React.JSX.Element {
             their work, request custom pieces and continue the relationship
             through orders, reviews, support and Studio following.
           </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+        <div className="rounded-lg border border-gold-500/20 bg-charcoal-800/70 p-7 sm:p-10">
+          <h2 className="font-display text-4xl text-gold-100">Our founder &amp; business</h2>
+          <div className="mt-5"><BrandIdentity /></div>
         </div>
       </section>
 
