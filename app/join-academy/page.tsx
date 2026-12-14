@@ -40,8 +40,8 @@ export default function JoinAcademyPage(): React.JSX.Element {
   }
 
   return (
-    <main className="min-h-screen bg-[#0D0D0F] px-5 py-20 text-[#F5EFE5]">
-      <form onSubmit={submit} className="mx-auto grid max-w-xl gap-5 rounded-3xl border border-[#C8A96A]/20 bg-white/[0.035] p-7">
+    <main className="min-h-screen sidra-page px-5 pb-20 pt-28">
+      <form onSubmit={submit} className="mx-auto grid max-w-xl gap-5 sidra-surface rounded-3xl border p-7">
         <p className="text-xs uppercase tracking-[0.28em] text-[#C8A96A]">Academy referral</p>
         <h1 className="font-serif text-4xl">Register your interest with Sidra.</h1>
         <p className="text-sm leading-7 text-[#CFC6B7]">
@@ -62,7 +62,7 @@ export default function JoinAcademyPage(): React.JSX.Element {
             />
           </label>
         ))}
-        <button disabled={busy} className="rounded-full bg-[#C8A96A] px-6 py-3 font-semibold text-black">
+        <button disabled={busy} className="sidra-primary rounded-full px-6 py-3 font-semibold">
           {busy ? "Submitting..." : "Register Referral"}
         </button>
         {message ? <p className="text-sm leading-6 text-[#E1D5BE]">{message}</p> : null}

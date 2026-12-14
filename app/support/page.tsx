@@ -56,7 +56,7 @@ const questions = [
 
 export default function SupportPage(): React.JSX.Element {
   return (
-    <main className="min-h-screen overflow-hidden bg-black-950 text-ivory-100">
+    <main className="min-h-screen overflow-hidden sidra-page text-ivory-100">
       <section className="relative border-b border-gold-500/20 px-5 pb-16 pt-28 sm:px-8 lg:pb-24">
         <div
           aria-hidden="true"
@@ -125,7 +125,7 @@ export default function SupportPage(): React.JSX.Element {
           </h2>
         </header>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-lg border border-gold-500/20 bg-gold-500/20 md:grid-cols-2">
+        <div className="mt-14 grid gap-px overflow-hidden rounded-lg border border-gold-500/20 bg-[var(--sidra-card-border)] md:grid-cols-2">
           {supportAreas.map((area, index) => (
             <article
               key={area.title}
@@ -162,7 +162,7 @@ export default function SupportPage(): React.JSX.Element {
         </div>
       </section>
 
-      <section className="border-y border-gold-500/20 bg-charcoal-800/60 px-5 py-20 sm:px-8 lg:py-28">
+      <section className="sidra-page-band border-y border-gold-500/20 px-5 py-20 sm:px-8 lg:py-28">
         <div className="mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <p className="text-micro font-semibold uppercase tracking-[0.24em] text-gold-500">

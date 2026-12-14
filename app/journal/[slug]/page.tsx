@@ -50,7 +50,7 @@ function safeBackgroundImage(url: string): string {
   const safeUrl = url.replace(/["\\\n\r]/g, "");
 
   return [
-    "linear-gradient(180deg, rgba(7,7,7,.08), rgba(7,7,7,.32) 45%, rgba(7,7,7,.98))",
+    "linear-gradient(180deg, rgba(59,30,53,.08), rgba(59,30,53,.32) 45%, rgba(59,30,53,.98))",
     `url("${safeUrl}")`,
   ].join(", ");
 }
@@ -70,16 +70,16 @@ export default async function JournalArticlePage({
     : [];
 
   return (
-    <main className="min-h-screen bg-black-950 text-ivory-100">
+    <main className="min-h-screen sidra-page text-ivory-100">
       <article>
-        <header className="relative flex min-h-[78vh] overflow-hidden border-b border-gold-500/20">
+        <header className="sidra-media-card relative flex min-h-[78vh] overflow-hidden border-b border-gold-500/20">
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-cover bg-center"
             style={{
               backgroundImage: article.coverImageUrl
                 ? safeBackgroundImage(article.coverImageUrl)
-                : "radial-gradient(circle at 72% 14%, rgba(200,169,106,.32), transparent 32%), linear-gradient(145deg, #211c16, #070707 72%)",
+                : "radial-gradient(circle at 72% 14%, rgba(217,167,176,.32), transparent 32%), linear-gradient(145deg, #211c16, #3b1e35 72%)",
             }}
           />
 

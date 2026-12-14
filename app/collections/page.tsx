@@ -41,7 +41,7 @@ export default function CollectionsPage(): React.JSX.Element {
   }, []);
 
   return (
-    <main className="min-h-screen bg-ivory-100 px-5 pb-24 pt-24 text-black-900 sm:px-8">
+    <main className="min-h-screen sidra-page px-5 pb-24 pt-24 text-black-900 sm:px-8">
       <section className="mx-auto w-full max-w-7xl">
         <header className="max-w-4xl">
           <p className="text-micro font-semibold uppercase tracking-[0.24em] text-gold-600">
@@ -102,14 +102,14 @@ export default function CollectionsPage(): React.JSX.Element {
               <Link
                 key={collection.id}
                 href={collection.href}
-                className="group relative flex min-h-80 overflow-hidden rounded-lg border border-gold-500/20 bg-black-950 p-7 text-ivory-100 shadow-card transition hover:-translate-y-1 hover:shadow-modal"
+                className="sidra-media-card group relative flex min-h-80 overflow-hidden rounded-lg border border-gold-500/20 bg-black-950 p-7 text-ivory-100 shadow-card transition hover:-translate-y-1 hover:shadow-modal"
               >
                 <div
                   className="absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-105"
                   style={{
                     backgroundImage: collection.imageUrl
-                      ? `linear-gradient(180deg,rgba(7,7,7,.15),rgba(7,7,7,.94)),url("${collection.imageUrl}")`
-                      : "radial-gradient(circle at 20% 15%,rgba(200,169,106,.38),transparent 36%),linear-gradient(145deg,#3b1e35,#070707)",
+                      ? `linear-gradient(180deg,rgba(59,30,53,.15),rgba(59,30,53,.94)),url("${collection.imageUrl}")`
+                      : "radial-gradient(circle at 20% 15%,rgba(217,167,176,.38),transparent 36%),linear-gradient(145deg,#3b1e35,#3b1e35)",
                   }}
                 />
 

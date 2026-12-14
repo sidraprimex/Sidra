@@ -78,7 +78,7 @@ export default function CustomOrdersPage(): React.JSX.Element {
   }, [searchTerm, studios]);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-black-950 pb-24 pt-24 text-ivory-100">
+    <main className="min-h-screen overflow-hidden sidra-page pb-24 pt-24 text-ivory-100">
       <section className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div
           aria-hidden="true"
@@ -227,15 +227,15 @@ export default function CustomOrdersPage(): React.JSX.Element {
               {visibleStudios.map((studio) => (
                 <article
                   key={studio.id}
-                  className="group relative flex min-h-[30rem] overflow-hidden rounded-lg border border-gold-500/20 bg-charcoal-800 shadow-card transition duration-slow ease-luxury hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-gold-glow"
+                  className="sidra-media-card group relative flex min-h-[30rem] overflow-hidden rounded-lg border border-gold-500/20 bg-charcoal-800 shadow-card transition duration-slow ease-luxury hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-gold-glow"
                 >
                   <div
                     aria-hidden="true"
                     className="absolute inset-0 bg-cover bg-center transition duration-cinematic ease-luxury group-hover:scale-105"
                     style={{
                       backgroundImage: studio.bannerUrl
-                        ? `linear-gradient(180deg, rgba(7,7,7,.12), rgba(7,7,7,.96)), ${safeBackgroundImage(studio.bannerUrl)}`
-                        : "radial-gradient(circle at 75% 15%, rgba(200,169,106,.32), transparent 34%), linear-gradient(145deg, #211c16, #0b0b0b)",
+                        ? `linear-gradient(180deg, rgba(59,30,53,.12), rgba(59,30,53,.96)), ${safeBackgroundImage(studio.bannerUrl)}`
+                        : "radial-gradient(circle at 75% 15%, rgba(217,167,176,.32), transparent 34%), linear-gradient(145deg, #211c16, #0b0b0b)",
                     }}
                   />
 

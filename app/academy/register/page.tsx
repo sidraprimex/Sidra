@@ -132,7 +132,7 @@ export default function AcademyRegisterPage(): React.JSX.Element {
   }
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top_right,rgba(217,167,176,.18),transparent_30%),linear-gradient(180deg,#fbf8f5,#f4ebe8)] px-5 py-12 text-[var(--color-deep-onyx)]">
+    <main className="min-h-screen sidra-page px-5 py-12 text-[var(--color-deep-onyx)]">
       <div className="mx-auto max-w-4xl">
         <p className="text-xs font-semibold uppercase tracking-[.28em] text-[var(--color-dusty-rose)]">SIDRA ACADEMY ACTIVATION</p>
         <h1 className="mt-4 font-display text-5xl text-[var(--color-deep-plum)]">Activate your private academy invitation.</h1>
@@ -142,7 +142,7 @@ export default function AcademyRegisterPage(): React.JSX.Element {
           <button type="button" onClick={() => void google()} className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[var(--color-deep-plum)] shadow-sm">Continue with Google</button>
         </div>
 
-        <form onSubmit={createAccount} className="mt-8 grid gap-5 rounded-[2rem] border border-black/10 bg-white/85 p-6 shadow-[0_24px_65px_rgba(59,30,53,.10)] md:grid-cols-2 md:p-8">
+        <form onSubmit={createAccount} className="mt-8 grid gap-5 sidra-surface rounded-[2rem] border p-6 shadow-[0_24px_65px_rgba(59,30,53,.10)] md:grid-cols-2 md:p-8">
           {[
             ["invite","Invitation token"],["academyName","Academy name"],["contactName","Contact person"],["email","Email"],
             ["phone","Phone"],["country","Country"],["city","City"],["website","Website (optional)"],["instagram","Instagram (optional)"],["studentStrength","Student strength (optional)"]

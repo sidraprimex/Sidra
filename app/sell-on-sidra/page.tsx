@@ -37,7 +37,7 @@ export default function SellOnSidraPage(): React.JSX.Element {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-black-950 px-5 pb-24 pt-28 text-ivory-100 sm:px-8">
+      <main className="min-h-screen sidra-page px-5 pb-24 pt-28 text-ivory-100 sm:px-8">
         <div className="mx-auto max-w-5xl">
           <LoadingSkeleton count={4} />
         </div>
@@ -46,7 +46,7 @@ export default function SellOnSidraPage(): React.JSX.Element {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-black-950 pb-24 pt-24 text-ivory-100">
+    <main className="min-h-screen overflow-hidden sidra-page pb-24 pt-24 text-ivory-100">
       <section className="relative border-b border-gold-500/20 px-5 pb-16 pt-10 sm:px-8 lg:pb-24">
         <div
           aria-hidden="true"
