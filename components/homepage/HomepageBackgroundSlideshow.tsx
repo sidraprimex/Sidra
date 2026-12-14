@@ -76,8 +76,7 @@ export function HomepageBackgroundSlideshow({
 
   return (
     <div className="relative isolate w-full min-w-0 overflow-hidden bg-[var(--color-deep-plum)]">
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <div className="sticky top-0 h-[100svh] overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <AnimatePresence mode="sync">
           <motion.div
             key={activeImage}
@@ -129,7 +128,6 @@ export function HomepageBackgroundSlideshow({
 
         <div className="absolute inset-0 sidra-background-scrim" />
         <div className="absolute inset-0 sidra-cinematic-accent" />
-        </div>
       </div>
 
       <div className="relative z-10 min-w-0">
