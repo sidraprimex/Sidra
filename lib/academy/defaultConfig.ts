@@ -1,10 +1,17 @@
 import type { AcademyCmsConfig } from "@/types/academy";
 
+export const ACADEMY_COMMISSION_MAX_PERCENT = 10;
+export function academyCommissionRate(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value)
+    ? Math.max(0, Math.min(ACADEMY_COMMISSION_MAX_PERCENT, value))
+    : ACADEMY_COMMISSION_MAX_PERCENT;
+}
+
 export const DEFAULT_ACADEMY_CMS: AcademyCmsConfig = {
   agreementTitle: "Sidra Academy Partnership Agreement",
-  agreementVersion: "2026.08",
+  agreementVersion: "2026.12",
   agreementMonths: 6,
-  commissionPercent: 25,
+  commissionPercent: ACADEMY_COMMISSION_MAX_PERCENT,
   renewalWindowDays: 30,
   weeklyReelMinimum: 1,
   studentMeetingRequirement:
@@ -14,9 +21,9 @@ export const DEFAULT_ACADEMY_CMS: AcademyCmsConfig = {
   commissionTerms: [
     "Registration alone does not create commission eligibility.",
     "Commission is calculated only for a referred member approved by Sidra after the onboarding fee has actually been received by Sidra.",
-    "The default commission is 25% of the onboarding fee actually received for the approved referred member.",
+    "The current standard commission is 10% of the onboarding fee actually received for the approved referred member. A lower rate may be agreed in writing.",
     "Duplicate, rejected, fraudulent, refunded or cancelled referrals are not commission-eligible.",
-    "Sidra may increase or decrease the commission rate for future approvals. A referral's approved commission rate is locked at approval and previously settled commission is not retroactively reduced merely because a later CMS rate changes.",
+    "Sidra may change rates prospectively with written notice under the partnership agreement. Previously approved or settled commission remains locked.",
     "Eligible commission is settled only after Sidra marks the referral as eligible and completes settlement.",
   ],
   obligations: [

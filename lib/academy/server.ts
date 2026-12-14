@@ -8,7 +8,7 @@ import {
 } from "@/lib/server/firebaseAdmin";
 import { verifyFirebaseRequest } from "@/lib/server/firebaseIdentity";
 import { academyAgreementText } from "@/lib/academy/agreementText";
-import { DEFAULT_ACADEMY_CMS } from "@/lib/academy/defaultConfig";
+import { academyCommissionRate, DEFAULT_ACADEMY_CMS } from "@/lib/academy/defaultConfig";
 import type {
   AcademyCmsConfig,
   AcademyDashboardData,
@@ -67,12 +67,14 @@ export async function academyCms(): Promise<AcademyCmsConfig> {
 
   if (!snapshot.exists) return DEFAULT_ACADEMY_CMS;
 
+  const saved = snapshot.data() as Partial<AcademyCmsConfig>;
+  const legacyRate = typeof saved.commissionPercent === "number" && saved.commissionPercent > 10;
   return {
     ...DEFAULT_ACADEMY_CMS,
-    ...(snapshot.data() as Partial<AcademyCmsConfig>),
-    commissionTerms:
-      (snapshot.data()?.commissionTerms as readonly string[] | undefined) ??
-      DEFAULT_ACADEMY_CMS.commissionTerms,
+    ...saved,
+    commissionPercent: academyCommissionRate(saved.commissionPercent),
+    agreementVersion: legacyRate ? DEFAULT_ACADEMY_CMS.agreementVersion : (saved.agreementVersion ?? DEFAULT_ACADEMY_CMS.agreementVersion),
+    commissionTerms: legacyRate ? DEFAULT_ACADEMY_CMS.commissionTerms : (saved.commissionTerms ?? DEFAULT_ACADEMY_CMS.commissionTerms).map(term => term.replace(/25\s*%/g, "10%")),
     obligations:
       (snapshot.data()?.obligations as readonly string[] | undefined) ??
       DEFAULT_ACADEMY_CMS.obligations,
@@ -476,6 +478,7 @@ export async function adminUpdateAcademy(
   const referral = referralSnap.data() ?? {};
 
   if (input.action === "referral-decision") {
+    if (referral.commissionStatus === "eligible" || referral.commissionStatus === "settled") throw new Error("COMMISSION_ALREADY_LOCKED");
     if (input.status === "rejected") {
       await referralRef.update({
         status: "rejected",
@@ -524,6 +527,8 @@ export async function saveAcademyCms(
   await sidraAdminDb().collection(SETTINGS).doc("default").set(
     {
       ...input,
+      commissionPercent: academyCommissionRate(input.commissionPercent),
+      commissionTerms: input.commissionTerms.map(term => term.replace(/25\s*%/g, "10%")),
       updatedAt: FieldValue.serverTimestamp(),
       updatedBy: identity.uid,
     },

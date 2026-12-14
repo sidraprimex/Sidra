@@ -9,7 +9,7 @@ const empty: AcademyCmsConfig = {
   agreementTitle: "",
   agreementVersion: "",
   agreementMonths: 6,
-  commissionPercent: 25,
+  commissionPercent: 10,
   renewalWindowDays: 30,
   weeklyReelMinimum: 1,
   studentMeetingRequirement: "",
@@ -74,7 +74,7 @@ export default function AcademyCmsPage(): React.JSX.Element {
           ].map(([key, label]) => (
             <label key={key} className="grid gap-2 text-sm">
               <span>{label}</span>
-              <input type="number" value={Number(value[key as keyof AcademyCmsConfig] ?? 0)} onChange={(e) => set(key as keyof AcademyCmsConfig, Number(e.target.value) as never)} className="rounded-2xl border border-[rgba(59,30,53,.14)] bg-white px-4 py-3 text-[var(--color-deep-onyx)] outline-none focus:border-[var(--color-dusty-rose)]" />
+              <input type="number" min={0} max={key === "commissionPercent" ? 10 : undefined} value={Number(value[key as keyof AcademyCmsConfig] ?? 0)} onChange={(e) => set(key as keyof AcademyCmsConfig, Number(e.target.value) as never)} className="rounded-2xl border border-[rgba(59,30,53,.14)] bg-white px-4 py-3 text-[var(--color-deep-onyx)] outline-none focus:border-[var(--color-dusty-rose)]" />
             </label>
           ))}
 

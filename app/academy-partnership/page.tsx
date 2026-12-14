@@ -26,7 +26,7 @@ export default function AcademyPartnershipPage(): React.JSX.Element {
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {[
             ["6-month renewable agreement", "Operate the partnership from a dedicated Academy Dashboard and request renewal before expiry."],
-            ["25% approved-member commission", "Registration alone is not eligible. Commission is calculated only after Sidra approves the member and records the onboarding fee received."],
+            ["Up to 10% approved-member commission", "Registration alone is not eligible. Commission is calculated only after Sidra approves the member and records the onboarding fee received."],
             ["CMS-governed requirements", "Sidra Admin can update commission, marketing obligations, agreement text and certificate wording without rebuilding this page."],
           ].map(([title, body]) => (
             <article key={title} className="rounded-3xl border border-[#C8A96A]/20 bg-white/[0.035] p-6">
