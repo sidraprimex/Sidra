@@ -2,6 +2,7 @@ import "server-only";
 
 import { FieldValue } from "firebase-admin/firestore";
 import { sidraAdminAuth, sidraAdminDb } from "@/lib/server/firebaseAdmin";
+import { academyCommissionRate } from "@/lib/academy/defaultConfig";
 import type {
   PartnerReferralDashboard,
   PartnerReferralRow,
@@ -51,8 +52,8 @@ function sellerCode(): string {
 
 async function academyCommissionPercent(): Promise<number> {
   const db = sidraAdminDb();
-  const cms = await db.collection("academySettings").doc("current").get();
-  return Math.max(0, Math.min(100, Number(cms.data()?.commissionPercent ?? 25)));
+  const cms = await db.collection("academySettings").doc("default").get();
+  return academyCommissionRate(cms.data()?.commissionPercent);
 }
 
 async function resolveCode(code: string): Promise<{
@@ -162,22 +163,23 @@ async function row(id: string, data: Record<string, unknown>): Promise<PartnerRe
   const stage = stageFor(status);
   const fee = Math.max(0, Number(app.accessFeePaise ?? 0));
   const paid = Math.max(0, Number(app.paymentAmountPaise ?? 0));
-  const percent = Math.max(0, Number(data.commissionPercent ?? 0));
-  const completed = status === "provisioned";
-  const amount = completed ? Math.round(((paid || fee) * percent) / 100) : 0;
-  const commissionStatus =
-    String(data.commissionStatus ?? "") === "settled"
-      ? "settled"
-      : completed
-        ? "eligible"
-        : "notEligible";
+  const locked = ["eligible", "settled"].includes(String(data.commissionStatus ?? ""));
+  const percent = locked || data.referrerType !== "academy"
+    ? Math.max(0, Number(data.commissionPercent ?? 0))
+    : academyCommissionRate(data.commissionPercent ?? await academyCommissionPercent());
+  const completed = status === "provisioned" && paid > 0;
+  const amount = locked ? Number(data.commissionAmountPaise ?? 0) : completed ? Math.round((paid * percent) / 100) : 0;
+  const commissionStatus = locked
+    ? (String(data.commissionStatus) as "eligible" | "settled")
+    : completed ? "eligible" : "notEligible";
 
   if (
-    Number(data.commissionAmountPaise ?? 0) !== amount ||
+    Number(data.commissionPercent ?? 0) !== percent || Number(data.commissionAmountPaise ?? 0) !== amount ||
     String(data.commissionStatus ?? "") !== commissionStatus
   ) {
     await db.collection(REFERRALS).doc(id).set(
       {
+        commissionPercent: percent,
         commissionAmountPaise: amount,
         commissionStatus,
         updatedAt: FieldValue.serverTimestamp(),

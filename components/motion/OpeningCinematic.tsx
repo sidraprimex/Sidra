@@ -67,12 +67,12 @@ export function OpeningCinematic(): React.JSX.Element | null {
   return (
     <div
       ref={rootRef}
-      className="fixed inset-0 z-[200] overflow-hidden bg-[var(--color-deep-onyx)]"
+      className="fixed inset-0 z-[200] overflow-hidden bg-[var(--color-deep-plum)]"
       aria-label="Sidra opening film"
     >
       <video
         ref={videoRef}
-        className="h-full w-full object-contain bg-[var(--color-deep-onyx)]"
+        className="h-full w-full object-contain bg-[var(--color-deep-plum)]"
         src="/media/sidra/opening/sidra-opening.mp4"
         autoPlay
         muted
@@ -81,13 +81,13 @@ export function OpeningCinematic(): React.JSX.Element | null {
         controls={false}
       />
 
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(28,28,28,0.18),rgba(59,30,53,0.24)_42%,rgba(28,28,28,0.84))]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(59,30,53,0.18),rgba(59,30,53,0.24)_42%,rgba(59,30,53,0.84))]" />
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(circle_at_top,rgba(213,189,159,0.18),transparent_58%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(circle_at_top,rgba(217,167,176,0.18),transparent_58%)]" />
 
       <div className="absolute inset-x-0 bottom-0 flex justify-center px-4 pb-8 sm:px-8 sm:pb-10">
-        <div className="w-full max-w-3xl rounded-[1.75rem] border border-white/10 bg-[color:rgba(28,28,28,0.34)] px-5 py-5 text-center text-[var(--color-porcelain)] backdrop-blur-md sm:px-8 sm:py-7">
-          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.38em] text-[var(--color-champagne)]">
+        <div className="w-full max-w-3xl rounded-[1.75rem] border border-white/10 bg-[color:rgba(59,30,53,0.34)] px-5 py-5 text-center text-[var(--color-porcelain)] backdrop-blur-md sm:px-8 sm:py-7">
+          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.38em] text-[var(--color-dusty-rose)]">
             Welcome to
           </p>
 
@@ -106,7 +106,7 @@ export function OpeningCinematic(): React.JSX.Element | null {
         onClick={() => {
           setVisible(false);
         }}
-        className="absolute right-4 top-4 rounded-full border border-white/15 bg-[color:rgba(28,28,28,0.34)] px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-porcelain)] backdrop-blur-md sm:right-8 sm:top-8"
+        className="absolute right-4 top-4 rounded-full border border-white/15 bg-[color:rgba(59,30,53,0.34)] px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-porcelain)] backdrop-blur-md sm:right-8 sm:top-8"
       >
         Skip
       </button>

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import crypto from "node:crypto";
+import { calculateProductPriceCommission } from "@/firebase/functions/src/productPriceCommission";
 import { FieldValue } from "firebase-admin/firestore";
 import { sidraAdminDb } from "@/lib/server/firebaseAdmin";
 import type {
@@ -104,6 +105,9 @@ export async function POST(request: Request): Promise<NextResponse> {
         return { item, ref, snapshot: await transaction.get(ref) };
       }),
     );
+    const year = new Date().getUTCFullYear();
+    const counterRef = db.collection("counters").doc(`orders-${year}`);
+    const counter = await transaction.get(counterRef);
     for (const { item, ref, snapshot } of productEntries) {
       if (!snapshot.exists || snapshot.data()?.status !== "published")
         throw new Error("Paid product unavailable");
@@ -116,9 +120,6 @@ export async function POST(request: Request): Promise<NextResponse> {
         });
       }
     }
-    const year = new Date().getUTCFullYear();
-    const counterRef = db.collection("counters").doc(`orders-${year}`);
-    const counter = await transaction.get(counterRef);
     const first = Number(counter.data()?.value ?? 0) + 1;
     const grouped = groups(checkout.items);
     transaction.set(
@@ -145,16 +146,9 @@ export async function POST(request: Request): Promise<NextResponse> {
         (sum, item) => sum + item.makingCostPaise * item.quantity,
         0,
       );
-      const profitPaise = Math.max(0, subtotal - discount - sellerCostPaise);
-      const commissionRateBasisPoints =
-        items[0]?.commissionRateBasisPoints ?? 1200;
-      const commissionPaise = Math.round(
-        (profitPaise * commissionRateBasisPoints) / 10000,
-      );
-      const sellerEarningPaise = Math.max(
-        0,
-        sellerCostPaise + profitPaise - commissionPaise,
-      );
+      const finance = calculateProductPriceCommission({ subtotalPaise: subtotal, discountPaise: discount, sellerCostPaise,
+        commissionRateBasisPoints: items[0]?.commissionRateBasisPoints ?? 1200,
+      });
       transaction.create(ref, {
         orderId: ref.id,
         orderNumber,
@@ -183,10 +177,8 @@ export async function POST(request: Request): Promise<NextResponse> {
         discountPaise: discount,
         totalPaise: subtotal + shipping - discount,
         sellerCostPaise,
-        profitPaise,
-        commissionRateBasisPoints,
-        commissionPaise,
-        sellerEarningPaise,
+        ...finance,
+        subscriptionPlan: items[0]?.subscriptionPlan ?? "free",
         shippingAddress: checkout.shippingAddress,
         shippingPackage: null,
         invoiceUrl: "",

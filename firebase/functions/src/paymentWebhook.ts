@@ -3,6 +3,7 @@ import { defineSecret } from "firebase-functions/params";
 import { getFirestore, FieldValue } from "firebase-admin/firestore";
 import { getStorage } from "firebase-admin/storage";
 import crypto from "node:crypto";
+import { calculateProductPriceCommission } from "./productPriceCommission";
 import { verifyRazorpayWebhookSignature } from "./paymentGateway";
 import type { VerifiedCheckout, VerifiedCheckoutItem } from "./secureCheckout";
 
@@ -49,11 +50,13 @@ export const razorpayWebhook = onRequest({ secrets: [webhookSecret] }, async (re
     const counterRef = db.collection("counters").doc(`orders-${year}`);
     const counter = await transaction.get(counterRef);
     const firstSequence = Number(counter.data()?.value ?? 0) + 1;
+    const products = await Promise.all(checkout.items.map(async item => {
+      const productRef = db.collection("products").doc(item.productId);
+      return { item, productRef, product: await transaction.get(productRef) };
+    }));
     transaction.set(counterRef, { value:firstSequence + groups.size - 1, updatedAt:FieldValue.serverTimestamp() }, { merge:true });
 
-    for (const item of checkout.items) {
-      const productRef = db.collection("products").doc(item.productId);
-      const product = await transaction.get(productRef);
+    for (const {item, productRef, product} of products) {
       if (!product.exists || product.data()?.status !== "published") throw new Error("A paid product is no longer available.");
       if (product.data()?.inventoryMode === "finite") {
         const current = Number(product.data()?.inventoryCount ?? 0);
@@ -72,6 +75,8 @@ export const razorpayWebhook = onRequest({ secrets: [webhookSecret] }, async (re
       const shippingPaise = checkout.shippingPaise > 0 ? 9900 : 0;
       const discountPaise = studioId === checkout.couponStudioId ? checkout.discountPaise : 0;
       const totalPaise = subtotalPaise + shippingPaise - discountPaise;
+      const sellerCostPaise = items.reduce((sum,item)=>sum+(item.makingCostPaise ?? 0)*item.quantity,0);
+      const finance = calculateProductPriceCommission({subtotalPaise, discountPaise, sellerCostPaise, commissionRateBasisPoints:items[0]?.commissionRateBasisPoints ?? 1200});
       const invoicePath = `invoices/${orderRef.id}/invoice.json`;
       const timeline = [{ id:crypto.randomUUID(), status:"placed", label:"Payment confirmed and order placed", actorId:"razorpay", actorRole:"system", reason:null, createdAt:new Date().toISOString(), customerVisible:true }];
       transaction.create(orderRef, {
@@ -81,6 +86,7 @@ export const razorpayWebhook = onRequest({ secrets: [webhookSecret] }, async (re
         lineItems:items.map(item=>({productId:item.productId,variantId:item.variantId,name:item.productName,qty:item.quantity,unitPrice:item.unitPricePaise,subtotal:item.unitPricePaise*item.quantity})),
         items, orderStatus:"placed", status:"placed", paymentStatus:"paid", subtotalPaise, shippingPaise,
         discountPaise, couponCode:discountPaise ? checkout.couponCode : null, totalPaise,
+        ...finance, sellerCostPaise, subscriptionPlan:items[0]?.subscriptionPlan ?? "free",
         shippingAddress:checkout.shippingAddress, shippingPackage:null, invoiceUrl:`gs://${getStorage().bucket().name}/${invoicePath}`,
         customOrderId:null, paymentGateway:"razorpay", paymentReference:gatewayPaymentId, timeline,
         createdAt:FieldValue.serverTimestamp(), updatedAt:FieldValue.serverTimestamp(),

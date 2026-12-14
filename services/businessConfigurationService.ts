@@ -12,7 +12,7 @@ export const defaultSellerPlans: readonly SellerPlanDefinition[] = (
   label: plan.label,
   description:
     id === "free"
-      ? "No monthly fee. Fixed platform commission on verified profit."
+      ? "No monthly subscription fee. 12% commission on the product selling price."
       : id === "custom"
         ? "A founder-configured plan for negotiated Studio requirements."
         : "Lower platform commission and expanded Studio tools.",
@@ -69,12 +69,27 @@ export const defaultSellerKycSettings: SellerKycSettings = {
   documentStorageProvider: "b2",
 };
 
+export function normalizeSellerCommerceSettings(raw?: Partial<SellerCommerceSettings>): SellerCommerceSettings {
+  const configured = Array.isArray(raw?.plans) ? raw.plans : defaultSellerPlans;
+  const plans = defaultSellerPlans.map((fallback) => {
+    const item = configured.find((plan) => plan?.id === fallback.id);
+    const plan = { ...fallback, ...item };
+    const basisPoints = (value: number, fallbackValue: number) =>
+      Number.isFinite(value) ? Math.min(10000, Math.max(0, Math.round(value))) : fallbackValue;
+    const cap = basisPoints(plan.maximumCommissionBasisPoints, fallback.maximumCommissionBasisPoints);
+    if (plan.id === "free") return { ...plan, enabled: true, monthlyFeePaise: 0, originalMonthlyFeePaise: 0,
+      description: fallback.description, commissionBasisPoints: 1200, maximumCommissionBasisPoints: 1200, commissionMode: "fixed" as const };
+    return { ...plan, monthlyFeePaise: Number.isFinite(plan.monthlyFeePaise) ? Math.max(0, Math.round(plan.monthlyFeePaise)) : fallback.monthlyFeePaise,
+      originalMonthlyFeePaise: Number.isFinite(plan.originalMonthlyFeePaise) ? Math.max(0, Math.round(plan.originalMonthlyFeePaise)) : fallback.originalMonthlyFeePaise,
+      maximumCommissionBasisPoints: cap, commissionBasisPoints: Math.min(cap, basisPoints(plan.commissionBasisPoints, cap)) };
+  });
+  return { ...defaultSellerCommerceSettings, ...raw, plans };
+}
+
 export async function getSellerCommerceSettings(): Promise<SellerCommerceSettings> {
   const { db } = requireFirebaseServices();
   const snapshot = await getDoc(doc(db, "settings", "sellerCommerce"));
-  return snapshot.exists()
-    ? { ...defaultSellerCommerceSettings, ...snapshot.data() } as SellerCommerceSettings
-    : defaultSellerCommerceSettings;
+  return normalizeSellerCommerceSettings(snapshot.data() as Partial<SellerCommerceSettings> | undefined);
 }
 
 export function watchSellerCommerceSettings(
@@ -84,9 +99,7 @@ export function watchSellerCommerceSettings(
   const { db } = requireFirebaseServices();
   return onSnapshot(
     doc(db, "settings", "sellerCommerce"),
-    (snapshot) => onValue(snapshot.exists()
-      ? { ...defaultSellerCommerceSettings, ...snapshot.data() } as SellerCommerceSettings
-      : defaultSellerCommerceSettings),
+    (snapshot) => onValue(normalizeSellerCommerceSettings(snapshot.data() as Partial<SellerCommerceSettings> | undefined)),
     onError,
   );
 }

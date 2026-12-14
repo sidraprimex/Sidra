@@ -22,6 +22,7 @@ const PUBLIC_ROUTES: readonly PublicRoute[] = [
   { path: "/custom-orders", changeFrequency: "weekly", priority: 0.8 },
   { path: "/journal", changeFrequency: "weekly", priority: 0.7 },
   { path: "/sell-on-sidra", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/pricing", changeFrequency: "weekly", priority: 0.8 },
   { path: "/about", changeFrequency: "monthly", priority: 0.5 },
   { path: "/support", changeFrequency: "monthly", priority: 0.4 },
   { path: "/shipping-policy", changeFrequency: "yearly", priority: 0.3 },

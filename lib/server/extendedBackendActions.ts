@@ -1,4 +1,6 @@
 import crypto from "node:crypto";
+import { calculateProductPriceCommission } from "@/firebase/functions/src/productPriceCommission";
+import { prepareProductPriceSettlement, writeProductPriceSettlement } from "@/firebase/functions/src/productPriceSettlement";
 import { ImageAnnotatorClient } from "@google-cloud/vision";
 import { FieldValue } from "firebase-admin/firestore";
 import { resolveServerCheckout } from "@/lib/server/commerceCheckout";
@@ -208,19 +210,9 @@ async function createManualOrders(
         (sum, item) => sum + item.makingCostPaise * item.quantity,
         0,
       );
-      const profitPaise = Math.max(
-        0,
-        subtotalPaise - discountPaise - sellerCostPaise,
-      );
-      const commissionRateBasisPoints =
-        items[0]?.commissionRateBasisPoints ?? 1200;
-      const commissionPaise = Math.round(
-        (profitPaise * commissionRateBasisPoints) / 10_000,
-      );
-      const sellerEarningPaise = Math.max(
-        0,
-        sellerCostPaise + profitPaise - commissionPaise,
-      );
+      const finance = calculateProductPriceCommission({ subtotalPaise, discountPaise, sellerCostPaise,
+        commissionRateBasisPoints: items[0]?.commissionRateBasisPoints ?? 1200,
+      });
       const orderNumber = `SDR-${Date.now().toString(36).toUpperCase()}-${String(index + 1).padStart(2, "0")}`;
       transaction.create(orderRef, {
         orderId: orderRef.id,
@@ -250,10 +242,8 @@ async function createManualOrders(
         discountPaise,
         totalPaise: subtotalPaise + shippingPaise - discountPaise,
         sellerCostPaise,
-        profitPaise,
-        commissionRateBasisPoints,
-        commissionPaise,
-        sellerEarningPaise,
+        ...finance,
+        subscriptionPlan: items[0]?.subscriptionPlan ?? "free",
         shippingAddress: checkout.shippingAddress,
         paymentGateway: "manualUpi",
         paymentReference: payment.paymentReference,
@@ -411,6 +401,10 @@ export async function handleExtendedBackendAction(
       ]);
       if (!orderSnapshot.exists) throw new Error("ORDER_NOT_FOUND");
       const order = orderSnapshot.data() ?? {};
+      const prepared = await prepareProductPriceSettlement(db, transaction, orderId, order);
+      const legacyPayoutRef = db.collection("payouts").doc(`profit-${orderId}`);
+      const legacyPayoutExists = prepared ? true : (await transaction.get(legacyPayoutRef)).exists;
+      if (prepared?.existing || legacyPayoutExists && !prepared) return;
       const ledger = ledgerSnapshot.data() ?? {};
       const actualShippingPaise = Math.max(0, Number(ledger.actualChargePaise ?? order.shippingPaise ?? 0));
       const profitPaise = Math.max(0,
@@ -418,14 +412,13 @@ export async function handleExtendedBackendAction(
         - Number(order.sellerMakingCostPaise ?? order.sellerCostPaise ?? 0) - actualShippingPaise,
       );
       const commissionBasisPoints = Math.max(0, Math.min(10_000, Number(order.commissionRateBasisPoints ?? 1200)));
-      const commissionPaise = Math.round(profitPaise * commissionBasisPoints / 10_000);
+      const commissionPaise = Number(order.commissionPaise ?? Math.round(profitPaise * commissionBasisPoints / 10_000));
       const disputeWindowDays = Math.max(0, Number(order.disputeWindowDays ?? settingsSnapshot.data()?.disputeWindowDays ?? 3));
       const availableAfter = new Date(Date.now() + disputeWindowDays * 86_400_000).toISOString();
       transaction.update(orderRef, {
         orderStatus: "delivered",
         status: "delivered",
-        profitPaise,
-        actualShippingPaise,
+        ...(prepared && !prepared.existing ? prepared.orderPatch : { profitPaise, actualShippingPaise }),
         timeline: FieldValue.arrayUnion({
           id: crypto.randomUUID(), status: "delivered", label: "Delivery verified by Sidra admin",
           actorId: identity.uid, actorRole: identity.role, reason: null,
@@ -433,16 +426,17 @@ export async function handleExtendedBackendAction(
         }),
         updatedAt: FieldValue.serverTimestamp(),
       });
-      transaction.set(db.collection("payouts").doc(`profit-${orderId}`), {
+      if (prepared) writeProductPriceSettlement(transaction, prepared);
+      else transaction.create(legacyPayoutRef, {
         payoutId: `profit-${orderId}`, orderId, studioId: order.studioId,
         sellerUid: order.sellerUid ?? null, type: "profitSettlement", grossPaise: profitPaise,
         commissionPaise, sellerAmountPaise: Math.max(0, profitPaise - commissionPaise),
         commissionBasisPoints, subscriptionPlan: order.subscriptionPlan ?? "free",
         actualShippingPaise, status: disputeWindowDays > 0 ? "pending" : "available",
         availableAfter, createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
-      }, { merge: true });
+      });
       transaction.create(db.collection("adminAuditLogs").doc(),
-        adminAuditRecord(identity, { action: "order.delivery.settle", summary: "Verified delivery and created post-dispute profit settlement" }, "orders", orderId),
+        adminAuditRecord(identity, { action: "order.delivery.settle", summary: "Verified delivery and created post-dispute settlement" }, "orders", orderId),
       );
     });
     return { handled: true, data: { accepted: true } };

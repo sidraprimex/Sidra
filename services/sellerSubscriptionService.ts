@@ -7,6 +7,7 @@ import {
   query,
   runTransaction,
   serverTimestamp,
+  Timestamp,
   where,
   type Unsubscribe,
 } from "firebase/firestore";
@@ -16,7 +17,8 @@ import {
   type SellerSubscriptionRequest,
   type SellerInstallmentSchedule,
 } from "@/types/seller-subscription";
-import { getSellerCommerceSettings } from "@/services/businessConfigurationService";
+import { getSellerCommerceSettings, normalizeSellerCommerceSettings } from "@/services/businessConfigurationService";
+import type { SellerCommerceSettings } from "@/types/seller-subscription";
 
 function normalize(id: string, data: Record<string, unknown>): SellerSubscriptionRequest {
   return { id, ...data } as unknown as SellerSubscriptionRequest;
@@ -74,7 +76,7 @@ export async function submitSellerSubscriptionRequest(params: {
     sellerUid: params.sellerUid,
     plan: params.plan,
     monthlyFeePaise: definition.monthlyFeePaise,
-    maximumCommissionBasisPoints: definition.maximumCommissionBasisPoints,
+    maximumCommissionBasisPoints: definition.commissionBasisPoints,
     paymentReference: reference.slice(0, 180),
     status: "pending",
     adminNote: null,
@@ -99,6 +101,14 @@ export async function reviewSellerSubscriptionRequest(params: {
     const request = normalize(snapshot.id, snapshot.data());
     if (request.status !== "pending") throw new Error("This request has already been reviewed.");
 
+    const studioRef = doc(db, "studios", request.studioId);
+    const [commerceSnapshot, studioSnapshot] = params.decision === "approved"
+      ? await Promise.all([transaction.get(doc(db, "settings", "sellerCommerce")), transaction.get(studioRef)])
+      : [null, null];
+    const approvedPlan = commerceSnapshot ? normalizeSellerCommerceSettings(commerceSnapshot.data() as Partial<SellerCommerceSettings> | undefined).plans.find(item => item.id === request.plan && item.enabled) : undefined;
+    if (params.decision === "approved" && (!studioSnapshot?.exists() || studioSnapshot.data()?.ownerUid !== request.sellerUid || !approvedPlan || request.plan === "free" || approvedPlan.monthlyFeePaise <= 0 || approvedPlan.monthlyFeePaise !== request.monthlyFeePaise || approvedPlan.commissionBasisPoints !== request.maximumCommissionBasisPoints)) {
+      throw new Error("Plan price or commission changed, or Studio ownership is invalid. Verify the payment and request a fresh subscription.");
+    }
     transaction.update(requestRef, {
       status: params.decision,
       adminNote: params.note?.trim().slice(0, 1000) || null,
@@ -106,13 +116,23 @@ export async function reviewSellerSubscriptionRequest(params: {
       updatedAt: serverTimestamp(),
     });
 
-    if (params.decision === "approved") {
-      transaction.update(doc(db, "studios", request.studioId), {
+    if (params.decision === "approved" && approvedPlan && studioSnapshot) {
+      const current = studioSnapshot.data();
+      const previousExpiry = current?.subscriptionExpiresAt;
+      const previousMs = previousExpiry && typeof previousExpiry.toMillis === "function" ? previousExpiry.toMillis() : Date.parse(String(previousExpiry ?? ""));
+      const start = new Date(current?.subscriptionPlan === request.plan && current?.subscriptionStatus === "active" && previousMs > Date.now() ? previousMs : Date.now());
+      const day = start.getUTCDate();
+      start.setUTCDate(1);
+      start.setUTCMonth(start.getUTCMonth() + 1);
+      const lastDay = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0)).getUTCDate();
+      start.setUTCDate(Math.min(day, lastDay));
+      transaction.update(studioRef, {
         subscriptionPlan: request.plan,
         subscriptionTier: request.plan === "luxury" ? "premium" : "professional",
         subscriptionMonthlyFeePaise: request.monthlyFeePaise,
-        commissionRateBasisPoints: request.maximumCommissionBasisPoints,
+        commissionRateBasisPoints: approvedPlan.commissionBasisPoints,
         subscriptionStatus: "active",
+        subscriptionExpiresAt: Timestamp.fromDate(start),
         subscriptionActivatedAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });

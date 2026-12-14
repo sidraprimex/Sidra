@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import crypto from "node:crypto";
+import { prepareProductPriceSettlement, writeProductPriceSettlement } from "@/firebase/functions/src/productPriceSettlement";
 import { FieldValue } from "firebase-admin/firestore";
 import {
   requireRole,
@@ -196,7 +197,11 @@ export async function POST(
           const current = String(order.orderStatus ?? "placed");
           if (!isAdmin && !transitions[current]?.includes(next))
             throw new Error("ILLEGAL_ORDER_TRANSITION");
+          const prepared = next === "delivered" ? await prepareProductPriceSettlement(db, transaction, orderId, order) : null;
+          const legacyPayout = next === "delivered" && !prepared ? db.collection("payouts").doc(`profit-${orderId}`) : null;
+          const legacyExists = legacyPayout ? (await transaction.get(legacyPayout)).exists : false;
           transaction.update(ref, {
+            ...(prepared && !prepared.existing ? prepared.orderPatch : {}),
             orderStatus: next,
             timeline: FieldValue.arrayUnion({
               id: crypto.randomUUID(),
@@ -221,8 +226,9 @@ export async function POST(
               orderId,
               createdAt: FieldValue.serverTimestamp(),
             });
-          if (next === "delivered") {
-            const payout = db.collection("payouts").doc(`profit-${orderId}`);
+          if (prepared) writeProductPriceSettlement(transaction, prepared);
+          else if (legacyPayout && !legacyExists) {
+            const payout = legacyPayout;
             const profit = Number(order.profitPaise ?? 0);
             const commission = Number(
               order.commissionPaise ??
@@ -231,7 +237,7 @@ export async function POST(
                     10000,
                 ),
             );
-            transaction.set(
+            transaction.create(
               payout,
               {
                 payoutId: payout.id,
@@ -254,7 +260,6 @@ export async function POST(
                 createdAt: FieldValue.serverTimestamp(),
                 updatedAt: FieldValue.serverTimestamp(),
               },
-              { merge: true },
             );
           }
         });

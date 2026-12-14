@@ -1,3 +1,4 @@
+import { snapshotStudioCommission } from "@/firebase/functions/src/productPriceCommission";
 import { sidraAdminDb } from "@/lib/server/firebaseAdmin";
 
 export interface ServerCheckoutItem {
@@ -8,6 +9,7 @@ export interface ServerCheckoutItem {
   studioId: string;
   studioName: string;
   sellerUid: string | null;
+  subscriptionPlan: string;
   commissionRateBasisPoints: number;
   makingCostPaise: number;
   variantId: string | null;
@@ -57,10 +59,11 @@ export async function resolveServerCheckout(
   if (!addressId || submitted.length < 1 || submitted.length > 50)
     throw new Error("ADDRESS_AND_CART_REQUIRED");
   const db = sidraAdminDb();
-  const [book, user, logistics] = await Promise.all([
+  const [book, user, logistics, sellerCommerce] = await Promise.all([
     db.collection("addressBooks").doc(customerId).get(),
     db.collection("users").doc(customerId).get(),
     db.collection("settings").doc("logistics").get(),
+    db.collection("settings").doc("sellerCommerce").get(),
   ]);
   const addresses = book.data()?.addresses;
   const address = Array.isArray(addresses)
@@ -115,10 +118,7 @@ export async function resolveServerCheckout(
       studioId,
       studioName: text(studio.name) || "Sidra Studio",
       sellerUid: text(studio.ownerUid) || null,
-      commissionRateBasisPoints: Math.max(
-        0,
-        Math.min(10000, Number(studio.commissionRateBasisPoints ?? 1200)),
-      ),
+      ...snapshotStudioCommission(studio, sellerCommerce.data()?.plans),
       makingCostPaise: Math.max(
         0,
         Number(costingSnap.data()?.makingCostPaise ?? 0),

@@ -75,7 +75,7 @@ export function HomepageBackgroundSlideshow({
             : { scale: 1.13, x: "2%", y: "2%" };
 
   return (
-    <div className="relative isolate w-full min-w-0 overflow-hidden bg-[var(--color-deep-onyx)]">
+    <div className="relative isolate w-full min-w-0 overflow-hidden bg-[var(--color-deep-plum)]">
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <AnimatePresence mode="sync">
           <motion.div
@@ -126,8 +126,8 @@ export function HomepageBackgroundSlideshow({
           </motion.div>
         </AnimatePresence>
 
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(28,28,28,0.34),rgba(59,30,53,0.22)_20%,rgba(28,28,28,0.16)_52%,rgba(59,30,53,0.24)_78%,rgba(28,28,28,0.38))]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_14%_16%,rgba(217,167,176,0.2),transparent_27%),radial-gradient(circle_at_86%_62%,rgba(213,189,159,0.22),transparent_31%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(59,30,53,0.34),rgba(59,30,53,0.22)_20%,rgba(59,30,53,0.16)_52%,rgba(59,30,53,0.24)_78%,rgba(59,30,53,0.38))]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_14%_16%,rgba(217,167,176,0.2),transparent_27%),radial-gradient(circle_at_86%_62%,rgba(217,167,176,0.22),transparent_31%)]" />
       </div>
 
       <div className="relative z-10 min-w-0">

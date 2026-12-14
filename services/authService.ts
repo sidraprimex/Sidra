@@ -61,6 +61,14 @@ export async function registerWithEmail(params: {
   return credential.user;
 }
 
+export async function registerAcademyIdentity(email: string, password: string, displayName: string): Promise<User> {
+  const auth = requireFirebaseServices().auth;
+  const credential = await createUserWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
+  await updateProfile(credential.user, { displayName: displayName.trim() });
+  await sendEmailVerification(credential.user);
+  return credential.user;
+}
+
 export async function loginWithEmail(email: string, password: string): Promise<User> {
   const auth = await prepareAuth();
   const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
