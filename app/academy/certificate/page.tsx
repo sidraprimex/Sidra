@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SidraLogo } from "@/components/layout/SidraLogo";
 import { useState } from "react";
 
 import { AcademyShell } from "@/components/academy/AcademyShell";
@@ -39,14 +39,7 @@ export default function AcademyCertificatePage(): React.JSX.Element {
                 </div>
 
                 <div className="mx-auto mt-8 flex size-24 items-center justify-center overflow-hidden rounded-[1.75rem] border border-[rgba(197,151,81,.32)] bg-[#461735] shadow-[0_18px_45px_rgba(70,23,53,.22)] sm:size-28">
-                  <Image
-                    src="/brand/sidra-academy-official.png"
-                    alt="Sidra official mark"
-                    width={112}
-                    height={112}
-                    priority
-                    className="size-full object-cover"
-                  />
+                  <SidraLogo size={112} className="max-w-full" />
                 </div>
 
                 <p className="mt-6 font-display text-3xl tracking-[.42em] text-[var(--color-deep-plum)] sm:text-4xl">

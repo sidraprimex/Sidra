@@ -1,5 +1,6 @@
 "use client";
 
+import { SidraBrandLink } from "@/components/layout/SidraLogo";
 import Link from "next/link";
 import { useEffect, type ReactNode } from "react";
 
@@ -18,7 +19,7 @@ export function AuthShell({ eyebrow, title, description, children, alternate }: 
     <main className="relative isolate min-h-[100svh] overflow-x-hidden sidra-page">
       <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col px-4 pb-8 pt-5 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
         <header className="flex items-center justify-between gap-4 sidra-surface rounded-full border px-4 py-3 backdrop-blur-xl sm:px-5">
-          <Link href="/" className="font-display text-xl tracking-[0.3em] text-[var(--color-porcelain)]">SIDRA</Link>
+          <SidraBrandLink size={44} />
           <Link href="/search" className="rounded-full border border-white/15 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-white/80">Browse products</Link>
         </header>
 

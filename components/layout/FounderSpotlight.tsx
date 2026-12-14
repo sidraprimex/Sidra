@@ -1,3 +1,4 @@
+import { SidraLogo } from "@/components/layout/SidraLogo";
 import Link from "next/link";
 import { sidraBrandIdentity as brand } from "@/config/brandIdentity";
 import { ContactActions } from "@/components/layout/ContactActions";
@@ -9,7 +10,8 @@ export function FounderSpotlight({ about = false }: { readonly about?: boolean }
         <div className="sidra-founder-emblem" aria-hidden="true">
           <div className="sidra-founder-ring">
             <span className="sidra-founder-ring-label">SIDRA JEWELS</span>
-            <span className="sidra-founder-monogram">SAK</span>
+            <SidraLogo size={104} decorative className="sidra-founder-logo" />
+            <span className="sidra-founder-monogram sidra-founder-initials">SAK</span>
             <span className="sidra-founder-ring-label">FOUNDER &amp; OWNER</span>
           </div>
           <span className="sidra-founder-emblem-caption">KHADRI GROUP OF INDUSTRIES</span>

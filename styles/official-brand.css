@@ -1,0 +1,22 @@
+/* Use the supplied artwork unchanged; never recolour the official logo. */
+.sidra-official-logo { display: block; flex-shrink: 0; object-fit: contain; border-radius: 18%; }
+.sidra-brand-link { display: inline-flex; align-items: center; gap: .5rem; flex-shrink: 0; text-decoration: none; min-height: 44px; }
+.sidra-brand-light { color: var(--color-porcelain); }
+.sidra-brand-dark { color: var(--color-deep-plum); }
+.sidra-brand-word { display: grid; font: 600 1.45rem/.92 var(--font-display); letter-spacing: .12em; }
+.sidra-brand-word > span { margin-top: .3rem; font: 600 .47rem/1 var(--font-body); letter-spacing: .29em; }
+.sidra-brand-compact .sidra-brand-word { font-size: 1.15rem; }
+.sidra-footer-lockup { display: inline-flex; align-items: center; gap: 1rem; max-width: 100%; }
+.sidra-footer-lockup .sidra-wordmark { font-size: clamp(2rem,5vw,3.2rem); }
+.sidra-founder-logo { border-radius: 50%; margin-block: .3rem; }
+.sidra-founder-ring .sidra-founder-initials { font-size: 1.6rem; letter-spacing: .1em; padding: .1rem 0 .35rem; }
+.sidra-opening-brand { display: flex; gap: .8rem; justify-content: center; align-items: center; margin-top: .5rem; }
+.sidra-brand-link:focus-visible, .sidra-footer-lockup:focus-visible { outline: 2px solid var(--color-dusty-rose); outline-offset: 4px; border-radius: .5rem; }
+@media (max-width: 480px) {
+  .sidra-brand-link { gap: .35rem; }
+  .sidra-brand-word { font-size: 1.2rem; }
+  .sidra-brand-compact .sidra-brand-word { font-size: 1.05rem; }
+  .sidra-founder-logo { width: 82px; height: 82px; }
+  .sidra-founder-ring .sidra-founder-initials { font-size: 1.25rem; }
+  .sidra-opening-brand .sidra-official-logo { width: 48px; height: 48px; }
+}

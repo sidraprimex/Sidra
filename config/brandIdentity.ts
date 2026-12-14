@@ -1,5 +1,7 @@
 export const sidraBrandIdentity = {
   name: "Sidra Jewels",
+  logoPath: "/brand/sidra-logo.webp",
+  logoUrl: "https://www.sidrajewels.in/brand/logo.png",
   url: "https://www.sidrajewels.in",
   parentOrganization: "Khadri Group of Industries",
   founder: "Syed Afshar Khadri",
@@ -14,6 +16,7 @@ export const sidraOrganizationSchema = {
   "@id": sidraBrandIdentity.url + "/#organization",
   name: sidraBrandIdentity.name,
   alternateName: "Sidra",
+  logo: { "@type": "ImageObject", url: sidraBrandIdentity.logoUrl, width: 320, height: 320 },
   url: sidraBrandIdentity.url,
   description: "A curated marketplace for resin art and handcrafted goods, part of Khadri Group of Industries.",
   parentOrganization: { "@type": "Organization", name: sidraBrandIdentity.parentOrganization },
