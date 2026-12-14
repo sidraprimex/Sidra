@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { onCall, HttpsError } from "firebase-functions/v2/https";
 import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import { calculateCommissionPaise, type CommissionConfig } from "./commissionEngine";
+import { prepareProductPriceSettlement, writeProductPriceSettlement } from "./productPriceSettlement";
 import { isLegalTransition, type ActorRole, type OrderStatus } from "./orderStateMachine";
 
 const customerVisibleStatuses = new Set<OrderStatus>(["placed", "accepted", "inProduction", "qualityCheck", "packaged", "readyToShip", "shipped", "inTransit", "outForDelivery", "delivered", "completed", "cancelled", "refundRequested", "refunded"]);
@@ -59,7 +60,11 @@ export const updateOrderStatus = onCall(async (request) => {
     };
     if (nextStatus === "readyToShip") update.shippingPackage = shippingPackage;
 
-    if (nextStatus === "delivered") {
+    const prepared = nextStatus === "delivered" ? await prepareProductPriceSettlement(db, transaction, orderId, order) : null;
+    if (prepared) {
+      if (!prepared.existing) Object.assign(update, prepared.orderPatch);
+      writeProductPriceSettlement(transaction, prepared);
+    } else if (nextStatus === "delivered") {
       const plan = String(order.subscriptionPlan ?? "free");
       const maximumByPlan: Readonly<Record<string, number>> = {
         free: 1200,
@@ -94,12 +99,7 @@ export const updateOrderStatus = onCall(async (request) => {
         mode: "percentage",
         percentageBasisPoints: rate,
       };
-      const commissionPaise = calculateCommissionPaise(
-        profitPaise,
-        config,
-        "profit",
-        plan,
-      );
+      const commissionPaise = Number(order.commissionPaise ?? calculateCommissionPaise(profitPaise, config, "profit", plan));
       const payoutRef = db.collection("payouts").doc(`profit-${orderId}`);
       const payoutSnapshot = await transaction.get(payoutRef);
       if (!payoutSnapshot.exists) transaction.create(payoutRef, {
@@ -110,7 +110,7 @@ export const updateOrderStatus = onCall(async (request) => {
         type: "profitSettlement",
         grossPaise: profitPaise,
         commissionPaise,
-        sellerAmountPaise: profitPaise - commissionPaise,
+        sellerAmountPaise: Math.max(0, profitPaise - commissionPaise),
         commissionBasisPoints: rate,
         subscriptionPlan: plan,
         actualShippingPaise,

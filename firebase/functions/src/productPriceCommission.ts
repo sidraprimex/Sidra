@@ -14,7 +14,10 @@ export function validRate(value: unknown, fallback: number): number {
 }
 export function snapshotStudioCommission(studio: Record<string, unknown>, configuredPlans?: unknown) {
   const requested = String(studio.subscriptionPlan ?? "free");
-  const active = studio.subscriptionStatus === "active";
+  const expiry = studio.subscriptionExpiresAt;
+  const expiresMs = expiry && typeof expiry === "object" && "toMillis" in expiry && typeof expiry.toMillis === "function"
+    ? Number(expiry.toMillis()) : expiry ? Date.parse(String(expiry)) : null;
+  const active = studio.subscriptionStatus === "active" && (expiresMs === null || (Number.isFinite(expiresMs) && expiresMs > Date.now()));
   const plan = active && Object.prototype.hasOwnProperty.call(DEFAULT_PLAN_RATES, requested) ? requested : "free";
   if (plan === "free") return { subscriptionPlan: "free", commissionRateBasisPoints: 1200 };
   const definitions = Array.isArray(configuredPlans) ? configuredPlans : [];
